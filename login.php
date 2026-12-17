@@ -55,7 +55,7 @@ if (isset($_POST['login'])) {
                 <a href="login.php" class="h1 text-decoration-none"><b>ADMIN</b> GUDANG</a>
             </div>
             <div class="card-body login-card-body">
-                <p class="login-box-msg">Silakan masuk ke akun Anda !!</p>
+                <p class="login-box-msg">Silakan masuk ke akun Anda !!!</p>
                 <?php if (!empty($pesan)) { ?>
                     <div class="alert alert-danger" role="alert">
                         <?= htmlspecialchars($pesan) ?>
