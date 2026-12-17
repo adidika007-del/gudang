@@ -161,27 +161,17 @@ function tanggalIndonesia($tanggal) {
            $pecah[0];
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Gudang</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<?php include "sidebar.php"; ?>
-
-<div class="main">
-
-    <h1>Laporan Gudang</h1>
-
-    <form method="GET">
-        <label>Pilih Periode:</label>
-
-        <select name="periode">
+<?php
+$pageTitle = 'Laporan Gudang';
+$useDataTables = true;
+include "layout/header.php";
+?>
+<div class="card mb-3">
+    <div class="card-body">
+    <form method="GET" class="row g-3 align-items-end">
+        <div class="col-md-4">
+        <label for="periode" class="form-label">Pilih Periode</label>
+        <select name="periode" id="periode" class="form-select">
             <option value="semua" <?= $periode == 'semua' ? 'selected' : '' ?>>
                 Semua Periode
             </option>
@@ -202,12 +192,15 @@ function tanggalIndonesia($tanggal) {
                 Tahunan
             </option>
         </select>
-
-        <button type="submit">Tampilkan</button>
+        </div>
+        <div class="col-md-auto">
+            <button type="submit" class="btn btn-primary">Tampilkan</button>
+        </div>
     </form>
-
-    <br>
-
+    </div>
+</div>
+<div class="card mb-3">
+    <div class="card-body">
     <p>
         Periode:
         <?= htmlspecialchars(ucfirst($periode)) ?><br>
@@ -222,44 +215,33 @@ function tanggalIndonesia($tanggal) {
             Menampilkan seluruh riwayat transaksi.
         <?php } ?>
     </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <p>Total Barang Masuk</p>
-            <h2><?= number_format((float)$masuk, 0, ',', '.') ?></h2>
-        </div>
-
-        <div class="card">
-            <p>Total Barang Keluar</p>
-            <h2><?= number_format((float)$keluar, 0, ',', '.') ?></h2>
-        </div>
-
-        <div class="card">
-            <p>Stok Saat Ini</p>
-            <h2><?= number_format((float)$stok, 0, ',', '.') ?></h2>
-        </div>
-
+    <div class="row">
+        <div class="col-md-4"><div class="info-box"><span class="info-box-icon text-bg-success"><i class="bi bi-box-arrow-in-down"></i></span><div class="info-box-content"><span class="info-box-text">Total Barang Masuk</span><span class="info-box-number"><?= number_format((float)$masuk, 0, ',', '.') ?></span></div></div></div>
+        <div class="col-md-4"><div class="info-box"><span class="info-box-icon text-bg-danger"><i class="bi bi-box-arrow-up"></i></span><div class="info-box-content"><span class="info-box-text">Total Barang Keluar</span><span class="info-box-number"><?= number_format((float)$keluar, 0, ',', '.') ?></span></div></div></div>
+        <div class="col-md-4"><div class="info-box"><span class="info-box-icon text-bg-primary"><i class="bi bi-boxes"></i></span><div class="info-box-content"><span class="info-box-text">Stok Saat Ini</span><span class="info-box-number"><?= number_format((float)$stok, 0, ',', '.') ?></span></div></div></div>
     </div>
+</div>
+</div>
 
-    <br>
-
-    <h2>Rincian Transaksi</h2>
-
-    <div style="overflow-x: auto;">
-        <table border="1" cellpadding="10" cellspacing="0">
-
-            <tr>
-                <th>No</th>
-                <th>Tanggal</th>
-                <th>Kode Barang</th>
-                <th>Nama Barang</th>
-                <th>Kategori</th>
-                <th>Satuan</th>
-                <th>Harga Satuan</th>
-                <th>Barang Masuk</th>
-                <th>Barang Keluar</th>
-            </tr>
+<div class="card">
+    <div class="card-header"><h2 class="card-title">Rincian Transaksi</h2></div>
+    <div class="card-body">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Kode Barang</th>
+                    <th>Nama Barang</th>
+                    <th>Kategori</th>
+                    <th>Satuan</th>
+                    <th>Harga Satuan</th>
+                    <th>Barang Masuk</th>
+                    <th>Barang Keluar</th>
+                </tr>
+            </thead>
+            <tbody>
 
             <?php
             $no = 1;
@@ -304,23 +286,9 @@ function tanggalIndonesia($tanggal) {
             </tr>
 
             <?php } ?>
-
-            <?php if (mysqli_num_rows($query) == 0) { ?>
-                <tr>
-                    <td colspan="9" align="center">
-                        Belum ada transaksi pada periode ini.
-                    </td>
-                </tr>
-            <?php } ?>
-
+            </tbody>
         </table>
     </div>
-
-    <br>
-
-    <a href="index.php">Kembali ke Dashboard</a>
-
 </div>
-
-</body>
-</html>
+</div>
+<?php include "layout/footer.php"; ?>

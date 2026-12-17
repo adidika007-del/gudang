@@ -32,29 +32,24 @@ if (isset($_POST['simpan'])) {
     }
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Barang</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="main">
-    <h1>Tambah Barang</h1>
-
+<?php
+$pageTitle = 'Tambah Barang';
+include "layout/header.php";
+?>
+<div class="card">
+    <div class="card-body">
     <form method="POST">
-
-        <label>Kode Barang</label><br>
-        <input type="text" name="kode_barang" required><br><br>
-
-        <label>Nama Barang</label><br>
-        <input type="text" name="nama_barang" required><br><br>
-
-        <label>Kategori</label><br>
-        <select name="id_kategori">
+        <div class="mb-3">
+            <label class="form-label">Kode Barang</label>
+            <input class="form-control" type="text" name="kode_barang" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nama Barang</label>
+            <input class="form-control" type="text" name="nama_barang" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Kategori</label>
+            <select class="form-select" name="id_kategori">
             <option value="">Pilih Kategori</option>
 
             <?php
@@ -67,31 +62,24 @@ if (isset($_POST['simpan'])) {
                 </option>
             <?php } ?>
 
-        </select><br><br>
-
-        <label>Satuan</label><br>
-        <input type="text" name="satuan" placeholder="Contoh: Pcs, Box, Kg"><br><br>
-
-        <label>Stok</label><br>
-        <input type="number" name="stok" min="0" value="0" required><br><br>
-
-        <label>Harga</label><br>
-        <input
-            type="text"
-            name="harga"
-            id="harga"
-            value="0"
-            inputmode="numeric"
-            required
-        >
-        <br><br>
-
-        <button type="submit" name="simpan">Simpan Barang</button>
-
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Satuan</label>
+            <input class="form-control" type="text" name="satuan" placeholder="Contoh: Pcs, Box, Kg">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Stok</label>
+            <input class="form-control" type="number" name="stok" min="0" value="0" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Harga</label>
+            <input class="form-control" type="text" name="harga" id="harga" value="0" inputmode="numeric" required>
+        </div>
+        <button type="submit" name="simpan" class="btn btn-primary">Simpan Barang</button>
+        <a href="data_barang.php" class="btn btn-outline-secondary">Kembali</a>
     </form>
-
-    <br>
-    <a href="data_barang.php">Kembali ke Data Barang</a>
+    </div>
 </div>
 
 <script>
@@ -109,5 +97,4 @@ hargaInput.addEventListener('input', function () {
 });
 </script>
 
-</body>
-</html>
+<?php include "layout/footer.php"; ?>

@@ -129,80 +129,35 @@ if (!is_dir($folder)) {
     }
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Marketing</title>
-    <link rel="stylesheet" href="style.css?v=3">
-</head>
-<body>
-
-<?php include "sidebar.php"; ?>
-
-<div class="main">
-
-    <h1>Tambah Data Marketing</h1>
-
+<?php
+$pageTitle = 'Tambah Data Marketing';
+include "layout/header.php";
+?>
+<div class="card">
+    <div class="card-body">
     <?php if ($pesan != "") { ?>
-        <p style="color:red; margin:15px 0;">
+        <div class="alert alert-danger" role="alert">
             <?= htmlspecialchars($pesan) ?>
-        </p>
+        </div>
     <?php } ?>
 
     <form method="POST" enctype="multipart/form-data">
-
-        <label>Nama Toko</label>
-        <input type="text" name="nama_toko" required>
-        <br><br>
-
-        <label>Tanggal</label>
-        <input type="date" name="tanggal" required>
-        <br><br>
-
-        <label>Alamat Toko</label>
-        <input type="text" name="alamat_toko" required>
-        <br><br>
-
-        <label>Nomor HP</label>
-        <input type="tel" name="nomor_hp" required>
-        <br><br>
-
-        <label>Produk</label>
-        <input type="text" name="produk" required>
-        <br><br>
-
-        <label>Jumlah</label>
-        <input type="number" name="jumlah" min="0" required>
-        <br><br>
-
-        <label>Harga</label>
-        <input
-            type="text"
-            name="harga"
-            id="harga"
-            placeholder="Rp 0"
-            inputmode="numeric"
-            required
-        >
-        <br><br>
-
-        <label>Penanggung Jawab</label>
-        <input type="text" name="penanggung_jawab" required>
-        <br><br>
-
-        <label>Kirim Foto</label>
-        <input type="file" name="foto" accept=".jpg,.jpeg,.png,.webp" required>
-        <br><br>
-
-        <button type="submit" name="simpan">Simpan Data</button>
-
-        <a href="marketing.php">Kembali</a>
-
+        <div class="mb-3"><label class="form-label">Nama Toko</label><input class="form-control" type="text" name="nama_toko" required></div>
+        <div class="mb-3"><label class="form-label">Tanggal</label><input class="form-control" type="date" name="tanggal" required></div>
+        <div class="mb-3"><label class="form-label">Alamat Toko</label><input class="form-control" type="text" name="alamat_toko" required></div>
+        <div class="mb-3"><label class="form-label">Nomor HP</label><input class="form-control" type="tel" name="nomor_hp" required></div>
+        <div class="mb-3"><label class="form-label">Produk</label><input class="form-control" type="text" name="produk" required></div>
+        <div class="mb-3"><label class="form-label">Jumlah</label><input class="form-control" type="number" name="jumlah" min="0" required></div>
+        <div class="mb-3">
+            <label class="form-label">Harga</label>
+            <input class="form-control" type="text" name="harga" id="harga" placeholder="Rp 0" inputmode="numeric" required>
+        </div>
+        <div class="mb-3"><label class="form-label">Penanggung Jawab</label><input class="form-control" type="text" name="penanggung_jawab" required></div>
+        <div class="mb-3"><label class="form-label">Kirim Foto</label><input class="form-control" type="file" name="foto" accept=".jpg,.jpeg,.png,.webp" required></div>
+        <button type="submit" name="simpan" class="btn btn-primary">Simpan Data</button>
+        <a href="marketing.php" class="btn btn-outline-secondary">Kembali</a>
     </form>
-
+    </div>
 </div>
 
 <script>
@@ -220,5 +175,4 @@ hargaInput.addEventListener('input', function () {
 });
 </script>
 
-</body>
-</html>
+<?php include "layout/footer.php"; ?>

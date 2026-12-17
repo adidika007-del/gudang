@@ -62,73 +62,53 @@ function tanggalIndonesia($tanggal) {
         date('Y', $waktu);
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Barang Keluar</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<?php include "sidebar.php"; ?>
-
-<div class="main">
-
-    <h1>Barang Keluar</h1>
-
-    <br>
-
-    <a href="tambah_barang_keluar.php">+ Tambah Barang Keluar</a>
-
-    <br><br>
-
-    <form method="GET" style="margin-bottom:20px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-
-        <label for="tanggal">Tanggal:</label>
-
-        <input
-            type="date"
-            name="tanggal"
-            id="tanggal"
-            value="<?= htmlspecialchars($tanggal_cari) ?>"
-            style="padding:10px;"
-        >
-
-        <label for="nama_barang">Nama Barang:</label>
-
-        <input
-            type="text"
-            name="nama_barang"
-            id="nama_barang"
-            placeholder="Cari nama barang..."
-            value="<?= htmlspecialchars($nama_cari) ?>"
-            style="padding:10px;"
-        >
-
-        <button type="submit">Cari</button>
-
-        <a href="barang_keluar.php">Reset</a>
-
-    </form>
-
-    <table border="1" cellpadding="10" cellspacing="0">
-
-        <tr>
-            <th>No</th>
-            <th>Kode Barang</th>
-            <th>Nama Barang</th>
-            <th>Jumlah Keluar</th>
-            <th>Tanggal</th>
-            <th>Aksi</th>
-        </tr>
+<?php
+$pageTitle = 'Barang Keluar';
+$useDataTables = true;
+include "layout/header.php";
+?>
+<div class="d-flex justify-content-end mb-3">
+    <a href="tambah_barang_keluar.php" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Barang Keluar</a>
+</div>
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="GET" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label for="tanggal" class="form-label">Tanggal</label>
+                <input type="date" name="tanggal" id="tanggal" class="form-control" value="<?= htmlspecialchars($tanggal_cari) ?>">
+            </div>
+            <div class="col-md-5">
+                <label for="nama_barang" class="form-label">Nama Barang</label>
+                <input type="text" name="nama_barang" id="nama_barang" class="form-control"
+                       placeholder="Cari nama barang..." value="<?= htmlspecialchars($nama_cari) ?>">
+            </div>
+            <div class="col-md-auto">
+                <button type="submit" class="btn btn-primary">Cari</button>
+                <a href="barang_keluar.php" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+    <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Kode Barang</th>
+                <th>Nama Barang</th>
+                <th>Jumlah Keluar</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
 
         <?php
         $no = 1;
 
-        if (mysqli_num_rows($query) > 0) {
-            while ($data = mysqli_fetch_assoc($query)) {
+        while ($data = mysqli_fetch_assoc($query)) {
         ?>
 
         <tr>
@@ -147,39 +127,20 @@ function tanggalIndonesia($tanggal) {
             </td>
 
             <td>
-                <a href="edit_barang_keluar.php?id=<?= (int)$data['id_keluar'] ?>">
+                <a class="btn btn-sm btn-outline-primary" href="edit_barang_keluar.php?id=<?= (int)$data['id_keluar'] ?>">
                     Edit
                 </a>
-
-                |
-
-                <a href="hapus_barang_keluar.php?id=<?= (int)$data['id_keluar'] ?>"
+                <a class="btn btn-sm btn-outline-danger" href="hapus_barang_keluar.php?id=<?= (int)$data['id_keluar'] ?>"
                    onclick="return confirm('Yakin ingin menghapus transaksi ini? Stok akan dikembalikan.')">
                     Hapus
                 </a>
             </td>
         </tr>
 
-        <?php
-            }
-        } else {
-        ?>
-
-        <tr>
-            <td colspan="6" style="text-align:center;">
-                Data barang keluar tidak ditemukan.
-            </td>
-        </tr>
-
         <?php } ?>
-
+        </tbody>
     </table>
-
-    <br>
-
-    <a href="index.php">Kembali</a>
-
+    </div>
 </div>
-
-</body>
-</html>
+</div>
+<?php include "layout/footer.php"; ?>

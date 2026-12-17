@@ -58,31 +58,23 @@ $barang = mysqli_query($koneksi,
     "SELECT nama_barang FROM barang ORDER BY nama_barang ASC"
 );
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Barang Masuk</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="main">
-
-    <h1>Tambah Barang Masuk</h1>
-
+<?php
+$pageTitle = 'Tambah Barang Masuk';
+include "layout/header.php";
+?>
+<div class="card">
+    <div class="card-body">
     <?php if ($pesan != "") { ?>
-        <p style="color:red;">
+        <div class="alert alert-danger" role="alert">
             <?= htmlspecialchars($pesan) ?>
-        </p>
+        </div>
     <?php } ?>
 
     <form method="POST">
-
-        <label>Nama Barang</label><br>
-
+        <div class="mb-3">
+        <label class="form-label">Nama Barang</label>
         <input
+            class="form-control"
             type="text"
             name="nama_barang"
             list="daftar_barang"
@@ -96,29 +88,18 @@ $barang = mysqli_query($koneksi,
                 <option value="<?= htmlspecialchars($data['nama_barang']) ?>">
             <?php } ?>
         </datalist>
-
-        <br><br>
-
-        <label>Jumlah Masuk</label><br>
-        <input type="number" name="jumlah" min="1" required>
-
-        <br><br>
-
-        <label>Tanggal Masuk</label><br>
-        <input type="date" name="tanggal" required>
-
-        <br><br>
-
-        <button type="submit" name="simpan">
-            Simpan Barang Masuk
-        </button>
-
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Jumlah Masuk</label>
+            <input class="form-control" type="number" name="jumlah" min="1" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Tanggal Masuk</label>
+            <input class="form-control" type="date" name="tanggal" required>
+        </div>
+        <button type="submit" name="simpan" class="btn btn-primary">Simpan Barang Masuk</button>
+        <a href="barang_masuk.php" class="btn btn-outline-secondary">Kembali</a>
     </form>
-
-    <br>
-    <a href="barang_masuk.php">Kembali</a>
-
+    </div>
 </div>
-
-</body>
-</html>
+<?php include "layout/footer.php"; ?>

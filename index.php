@@ -29,53 +29,39 @@ $total_keluar = mysqli_fetch_assoc(
     mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM barang_keluar")
 )['total'];
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Gudang</title>
-    <link rel="stylesheet" href="style.css?v=2">
-</head>
-<body>
-
-<?php include "sidebar.php"; ?>
-
-<div class="main">
-
-    <header>
-        <div>
-            <h1>Admin Management</h1>
-            <p>Selamat datang di sistem manajemen</p>
+<?php
+$pageTitle = 'Dashboard';
+include "layout/header.php";
+?>
+<p class="text-body-secondary">Selamat datang di sistem manajemen gudang.</p>
+<div class="row">
+    <div class="col-lg-3 col-6">
+        <div class="small-box text-bg-primary">
+            <div class="inner"><h3><?= (int)$total_barang ?></h3><p>Total Barang</p></div>
+            <i class="small-box-icon bi bi-box-seam"></i>
+            <a href="data_barang.php" class="small-box-footer link-light link-underline-opacity-0">Lihat data barang <i class="bi bi-arrow-right"></i></a>
         </div>
-        <a href="logout.php" class="admin">Logout</a>
-    </header>
-
-    <div class="cards">
-
-        <div class="card">
-            <p>Total Barang</p>
-            <h2><?= $total_barang ?></h2>
-        </div>
-
-        <div class="card">
-            <p>Stok Tersedia</p>
-            <h2><?= $total_stok ?></h2>
-        </div>
-
-        <div class="card">
-            <p>Barang Masuk</p>
-            <h2><?= $total_masuk ?></h2>
-        </div>
-
-        <div class="card">
-            <p>Barang Keluar</p>
-            <h2><?= $total_keluar ?></h2>
-        </div>
-
     </div>
-
+    <div class="col-lg-3 col-6">
+        <div class="small-box text-bg-success">
+            <div class="inner"><h3><?= (int)$total_stok ?></h3><p>Stok Tersedia</p></div>
+            <i class="small-box-icon bi bi-boxes"></i>
+            <a href="data_barang.php" class="small-box-footer link-light link-underline-opacity-0">Lihat stok <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-6">
+        <div class="small-box text-bg-warning">
+            <div class="inner"><h3><?= (int)$total_masuk ?></h3><p>Transaksi Barang Masuk</p></div>
+            <i class="small-box-icon bi bi-box-arrow-in-down"></i>
+            <a href="barang_masuk.php" class="small-box-footer link-dark link-underline-opacity-0">Lihat transaksi <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-6">
+        <div class="small-box text-bg-danger">
+            <div class="inner"><h3><?= (int)$total_keluar ?></h3><p>Transaksi Barang Keluar</p></div>
+            <i class="small-box-icon bi bi-box-arrow-up"></i>
+            <a href="barang_keluar.php" class="small-box-footer link-light link-underline-opacity-0">Lihat transaksi <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
 </div>
-
-</body>
-</html>
+<?php include "layout/footer.php"; ?>

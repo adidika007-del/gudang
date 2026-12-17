@@ -33,30 +33,26 @@ if (isset($_POST['update'])) {
     exit;
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Barang</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="main">
-    <h1>Edit Barang</h1>
-
+<?php
+$pageTitle = 'Edit Barang';
+include "layout/header.php";
+?>
+<div class="card">
+    <div class="card-body">
     <form method="POST">
-        <label>Kode Barang</label><br>
+        <div class="mb-3">
+        <label class="form-label">Kode Barang</label>
         <input type="text" name="kode_barang"
-        value="<?= htmlspecialchars($data['kode_barang']) ?>" required><br><br>
-
-        <label>Nama Barang</label><br>
+        class="form-control" value="<?= htmlspecialchars($data['kode_barang']) ?>" required>
+        </div>
+        <div class="mb-3">
+        <label class="form-label">Nama Barang</label>
         <input type="text" name="nama_barang"
-        value="<?= htmlspecialchars($data['nama_barang']) ?>" required><br><br>
-
-        <label>Kategori</label><br>
-        <select name="id_kategori" required>
+        class="form-control" value="<?= htmlspecialchars($data['nama_barang']) ?>" required>
+        </div>
+        <div class="mb-3">
+        <label class="form-label">Kategori</label>
+        <select name="id_kategori" class="form-select" required>
             <?php
             $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
             while ($k = mysqli_fetch_assoc($kategori)) {
@@ -66,26 +62,26 @@ if (isset($_POST['update'])) {
                     <?= htmlspecialchars($k['nama_kategori']) ?>
                 </option>
             <?php } ?>
-        </select><br><br>
-
-        <label>Satuan</label><br>
+        </select>
+        </div>
+        <div class="mb-3">
+        <label class="form-label">Satuan</label>
         <input type="text" name="satuan"
-        value="<?= htmlspecialchars($data['satuan']) ?>"><br><br>
-
-        <label>Stok</label><br>
+        class="form-control" value="<?= htmlspecialchars($data['satuan']) ?>">
+        </div>
+        <div class="mb-3">
+        <label class="form-label">Stok</label>
         <input type="number" name="stok"
-        value="<?= $data['stok'] ?>" required><br><br>
-
-        <label>Harga</label><br>
+        class="form-control" value="<?= (int)$data['stok'] ?>" required>
+        </div>
+        <div class="mb-3">
+        <label class="form-label">Harga</label>
         <input type="number" name="harga"
-        value="<?= $data['harga'] ?>" required><br><br>
-
-        <button type="submit" name="update">Update Barang</button>
+        class="form-control" value="<?= (int)$data['harga'] ?>" required>
+        </div>
+        <button type="submit" name="update" class="btn btn-primary">Update Barang</button>
+        <a href="data_barang.php" class="btn btn-outline-secondary">Kembali</a>
     </form>
-
-    <br>
-    <a href="data_barang.php">Kembali</a>
+    </div>
 </div>
-
-</body>
-</html>
+<?php include "layout/footer.php"; ?>

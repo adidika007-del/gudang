@@ -18,28 +18,18 @@ if (!$query) {
     die("Gagal mengambil data marketing: " . mysqli_error($koneksi));
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marketing</title>
-    <link rel="stylesheet" href="style.css?v=5">
-</head>
-<body>
-
-<?php include "sidebar.php"; ?>
-
-<div class="main">
-
-    <h1>Data Marketing</h1>
-
-    <a href="tambah_marketing.php">+ Tambah Marketing</a>
-
+<?php
+$pageTitle = 'Data Marketing';
+$useDataTables = true;
+include "layout/header.php";
+?>
+<div class="d-flex justify-content-end mb-3">
+    <a href="tambah_marketing.php" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Marketing</a>
+</div>
+<div class="card">
+    <div class="card-body">
     <div class="table-responsive">
-
-        <table>
+        <table class="table table-striped table-hover align-middle">
             <thead>
                 <tr>
                     <th>No</th>
@@ -102,19 +92,21 @@ if (!$query) {
                                 <img
                                     src="<?= htmlspecialchars($url_foto) ?>"
                                     alt="Foto Marketing"
-                                    style="width:80px; height:80px; object-fit:cover; border-radius:8px;"
+                                    class="img-thumbnail"
+                                    width="80"
+                                    height="80"
                                 >
                             </a>
 
                         <?php } else { ?>
-
-                            Foto tidak tersedia
+                            <span class="text-body-secondary">Foto tidak tersedia</span>
 
                         <?php } ?>
                     </td>
 
                     <td>
                         <a
+                            class="btn btn-sm btn-outline-danger"
                             href="hapus_marketing.php?id=<?= (int)$data['id_marketing'] ?>"
                             onclick="return confirm('Yakin ingin menghapus data marketing ini?')"
                         >
@@ -126,20 +118,10 @@ if (!$query) {
 
                 <?php } ?>
 
-                <?php if (mysqli_num_rows($query) == 0) { ?>
-                    <tr>
-                        <td colspan="11" style="text-align:center;">
-                            Belum ada data marketing.
-                        </td>
-                    </tr>
-                <?php } ?>
-
             </tbody>
         </table>
 
     </div>
-
 </div>
-
-</body>
-</html>
+</div>
+<?php include "layout/footer.php"; ?>

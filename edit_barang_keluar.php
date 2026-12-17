@@ -154,32 +154,22 @@ $barang = mysqli_query($koneksi, "
     ORDER BY nama_barang ASC
 ");
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Barang Keluar</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<?php include "sidebar.php"; ?>
-
-<div class="main">
-
-    <h1>Edit Barang Keluar</h1>
-
+<?php
+$pageTitle = 'Edit Barang Keluar';
+include "layout/header.php";
+?>
+<div class="card">
+    <div class="card-body">
     <?php if ($pesan != "") { ?>
-        <p style="color:red;">
+        <div class="alert alert-danger" role="alert">
             <?= htmlspecialchars($pesan) ?>
-        </p>
+        </div>
     <?php } ?>
 
     <form method="POST">
-
-        <label>Nama Barang</label>
-        <select name="id_barang" required>
+        <div class="mb-3">
+        <label class="form-label">Nama Barang</label>
+        <select name="id_barang" class="form-select" required>
             <option value="">-- Pilih Barang --</option>
 
             <?php while ($b = mysqli_fetch_assoc($barang)) { ?>
@@ -190,31 +180,23 @@ $barang = mysqli_query($koneksi, "
             <?php } ?>
 
         </select>
-
-        <br><br>
-
-        <label>Jumlah Keluar</label>
-        <input type="number" name="jumlah"
+        </div>
+        <div class="mb-3">
+        <label class="form-label">Jumlah Keluar</label>
+        <input class="form-control" type="number" name="jumlah"
                min="1"
                value="<?= (int)$data['jumlah'] ?>"
                required>
-
-        <br><br>
-
-        <label>Tanggal</label>
-        <input type="date" name="tanggal"
+        </div>
+        <div class="mb-3">
+        <label class="form-label">Tanggal</label>
+        <input class="form-control" type="date" name="tanggal"
                value="<?= htmlspecialchars($data['tanggal']) ?>"
                required>
-
-        <br><br>
-
-        <button type="submit" name="simpan">Simpan Perubahan</button>
-
-        <a href="barang_keluar.php">Batal</a>
-
+        </div>
+        <button type="submit" name="simpan" class="btn btn-primary">Simpan Perubahan</button>
+        <a href="barang_keluar.php" class="btn btn-outline-secondary">Batal</a>
     </form>
-
+    </div>
 </div>
-
-</body>
-</html>
+<?php include "layout/footer.php"; ?>

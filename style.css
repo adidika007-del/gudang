@@ -8,11 +8,20 @@
     box-sizing: border-box;
 }
 
+.dt-container .dt-paging nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    max-width: 100%;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #f4f7fb;
     color: #26344a;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 /* =================================
@@ -62,14 +71,21 @@ body {
     transform: translateX(4px);
 }
 
+.sidebar-toggle,
+.sidebar-backdrop {
+    display: none;
+}
+
 /* =================================
    HALAMAN UTAMA
 ================================= */
 .main {
+    width: calc(100% - 250px);
     margin-left: 250px;
-    padding: 35px;
+    padding: clamp(20px, 3vw, 38px);
     min-height: 100vh;
     min-width: 0;
+    max-width: 100%;
 }
 
 header {
@@ -78,6 +94,10 @@ header {
     align-items: center;
     gap: 15px;
     margin-bottom: 35px;
+}
+
+header > * {
+    min-width: 0;
 }
 
 header h1,
@@ -159,13 +179,15 @@ header p {
 ================================= */
 .table-responsive {
     width: 100%;
-    overflow-x: auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
     margin-top: 22px;
-    -webkit-overflow-scrolling: touch;
 }
 
 table {
     width: 100%;
+    max-width: 100%;
     border-collapse: collapse;
     background: white;
     margin-top: 22px;
@@ -179,7 +201,7 @@ th {
     text-align: left;
     padding: 17px 15px;
     font-weight: bold;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 td {
@@ -264,13 +286,14 @@ td a[href*="hapus_"]:hover {
    FORM INPUT
 ================================= */
 form {
+    width: 100%;
     background: white;
-    padding: 30px;
+    padding: clamp(16px, 2.5vw, 30px);
     margin-top: 20px;
     border-radius: 14px;
     border: 1px solid #edf0f5;
     box-shadow: 0 4px 15px #00000008;
-    max-width: 650px;
+    max-width: 760px;
 }
 
 label {
@@ -325,23 +348,34 @@ button:active,
    RESPONSIVE HP
 ================================= */
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 767px) {
 
     body {
         width: 100%;
         overflow-x: hidden;
     }
 
-    /* SIDEBAR DI BAGIAN ATAS */
+    body.menu-open {
+        overflow: hidden;
+    }
+
     .sidebar {
-        position: relative !important;
+        position: fixed !important;
         top: 0;
         left: 0;
-        width: 100% !important;
-        height: auto !important;
-        padding: 18px 15px;
-        overflow: visible;
-        display: block;
+        z-index: 1001;
+        width: min(280px, 85vw) !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        padding: 76px 18px 24px;
+        overflow-y: auto;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        box-shadow: 8px 0 24px #00000024;
+    }
+
+    .sidebar.is-open {
+        transform: translateX(0);
     }
 
     .sidebar h2 {
@@ -351,22 +385,19 @@ button:active,
 
     .subtitle {
         font-size: 12px;
-        margin: 5px 0 15px;
+        margin: 5px 0 24px;
     }
 
-    /* MENU BERJAJAR KE SAMPING */
     .sidebar a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: auto;
-        min-height: 40px;
-        padding: 10px 13px;
-        margin: 4px 3px;
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        padding: 12px 14px;
+        margin: 0 0 8px;
         font-size: 13px;
         line-height: 1.3;
-        text-align: center;
-        white-space: nowrap;
+        text-align: left;
+        white-space: normal;
         border-radius: 7px;
         transform: none !important;
         transition: background-color 0.2s ease, color 0.2s ease;
@@ -384,12 +415,72 @@ button:active,
         color: white;
     }
 
+    .sidebar-toggle {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 1003;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border: 0;
+        border-radius: 10px;
+        background: #17243b;
+        box-shadow: 0 3px 12px #00000024;
+        cursor: pointer;
+    }
+
+    .menu-icon {
+        position: relative;
+        display: block;
+        width: 21px;
+        height: 2px;
+        border-radius: 2px;
+        background: white;
+    }
+
+    .menu-icon::before,
+    .menu-icon::after {
+        position: absolute;
+        left: 0;
+        display: block;
+        width: 21px;
+        height: 2px;
+        border-radius: 2px;
+        background: white;
+        content: "";
+    }
+
+    .menu-icon::before {
+        transform: translateY(-6px);
+    }
+
+    .menu-icon::after {
+        transform: translateY(6px);
+    }
+
+    .sidebar-backdrop:not([hidden]) {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: #0f172a80;
+        cursor: pointer;
+    }
+
     /* KONTEN UTAMA */
     .main {
         position: relative;
         width: 100% !important;
         margin: 0 !important;
-        padding: 20px 15px;
+        padding: 74px 16px 24px;
         min-height: auto;
         overflow-x: hidden;
     }
@@ -433,19 +524,237 @@ button:active,
         max-width: 100%;
     }
 
-    /* TABEL */
-    .table-responsive {
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-        min-width: 650px;
-    }
-
     /* LOGOUT */
     .admin {
         padding: 10px 15px;
+    }
+}
+
+/* =================================
+   PENYESUAIAN RESPONSIVE TAMBAHAN
+================================= */
+img {
+    max-width: 100%;
+}
+
+.table-responsive {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.table-responsive table {
+    margin-top: 0;
+}
+
+.dt-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    color: #34445d;
+    font-size: 14px;
+}
+
+.dt-container .dt-layout-row {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.dt-container .dt-layout-cell {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dt-container .dt-search,
+.dt-container .dt-length {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+    gap: 8px;
+}
+
+.dt-container .dt-search {
+    width: 100%;
+}
+
+.dt-container .dt-length {
+    width: auto;
+}
+
+.dt-container .dt-search label,
+.dt-container .dt-length label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.dt-container .dt-search label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    width: 100%;
+}
+
+.dt-container .dt-search input,
+.dt-container .dt-length select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 9px 11px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    background: white;
+}
+
+.dt-container .dt-length select {
+    width: auto;
+    min-width: 75px;
+}
+
+.dt-container .dt-info {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.dt-container .dt-paging .dt-paging-button {
+    margin: 0 2px;
+    padding: 7px 11px;
+    border: 1px solid #dce2eb;
+    border-radius: 7px;
+    background: white;
+    color: #34445d;
+    font-size: 13px;
+}
+
+.dt-container .dt-paging .dt-paging-button:hover:not(.disabled) {
+    background: #2463b4;
+    color: white;
+    transform: none;
+}
+
+.dt-container .dt-paging .dt-paging-button.current {
+    border-color: #2463b4;
+    background: #2463b4;
+    color: white !important;
+}
+
+.table-responsive table.dataTable thead th {
+    background: #edf3fa;
+    color: #34445d;
+}
+
+.table-responsive table.dataTable tbody td {
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.table-responsive table.dataTable tbody tr.child > td {
+    padding: 8px 12px;
+    background: #f8faff;
+}
+
+.table-responsive table.dataTable tbody tr.child ul.dtr-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 4px 16px;
+    width: 100%;
+    padding: 6px;
+}
+
+.table-responsive table.dataTable tbody tr.child ul.dtr-details > li {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid #e6ebf2;
+    overflow-wrap: anywhere;
+}
+
+.table-responsive table.dataTable tbody tr.child .dtr-title {
+    flex: 0 0 120px;
+    color: #64748b;
+    font-weight: bold;
+}
+
+.table-responsive table.dataTable tbody tr.child .dtr-data {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.table-error {
+    margin: 12px 0;
+    color: #b42318;
+    font-weight: bold;
+}
+
+.main .filter-form {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+    margin-bottom: 20px;
+}
+
+.filter-form label {
+    margin: 0;
+}
+
+.filter-form input {
+    flex: 1 1 180px;
+    width: auto;
+}
+
+.filter-form button {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .dt-container .dt-layout-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dt-container .dt-layout-cell,
+    .dt-container .dt-search,
+    .dt-container .dt-search label {
+        width: 100%;
+    }
+
+    .dt-container .dt-layout-cell {
+        margin-left: 0;
+    }
+
+    .dt-container .dt-search input {
+        width: 100%;
+    }
+
+    .dt-container .dt-paging nav {
+        justify-content: flex-start;
+    }
+
+    .dt-container .dt-paging {
+        max-width: 100%;
+    }
+
+    .main .filter-form {
+        align-items: stretch;
+    }
+
+    .filter-form input {
+        flex-basis: 100%;
     }
 }

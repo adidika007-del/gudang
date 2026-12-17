@@ -1,24 +1,15 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Pengaturan</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<?php include "sidebar.php"; ?>
-<div class="main">
-    <h1>Pengaturan Sistem</h1>
-
-    <h3>Informasi Aplikasi</h3>
-
-    <p>Nama Aplikasi: Admin Gudang</p>
-    <p>Versi: 1.0</p>
-    <p>Database: db_gudang</p>
-
-    <br>
-    <a href="index.php">Kembali ke Dashboard</a>
+<?php
+$pageTitle = 'Pengaturan Sistem';
+include "layout/header.php";
+?>
+<div class="card">
+    <div class="card-header"><h2 class="card-title">Informasi Aplikasi</h2></div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Nama Aplikasi</dt><dd class="col-sm-9">Admin Gudang</dd>
+            <dt class="col-sm-3">Versi</dt><dd class="col-sm-9">1.0</dd>
+            <dt class="col-sm-3">Database</dt><dd class="col-sm-9">db_gudang</dd>
+        </dl>
+    </div>
 </div>
-
-</body>
-</html>
+<?php include "layout/footer.php"; ?>

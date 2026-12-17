@@ -21,32 +21,20 @@ if (isset($_POST['simpan'])) {
     }
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Kategori Barang</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="main">
-    <h1>Tambah Kategori Barang</h1>
-
+<?php
+$pageTitle = 'Tambah Kategori Barang';
+include "layout/header.php";
+?>
+<div class="card">
+    <div class="card-body">
     <form method="POST">
-        <label>Nama Kategori</label><br>
-        <input type="text" name="nama_kategori" required>
-        <br><br>
-
-        <button type="submit" name="simpan">
-            Simpan Kategori
-        </button>
+        <div class="mb-3">
+            <label class="form-label">Nama Kategori</label>
+            <input class="form-control" type="text" name="nama_kategori" required>
+        </div>
+        <button type="submit" name="simpan" class="btn btn-primary">Simpan Kategori</button>
+        <a href="kategori_barang.php" class="btn btn-outline-secondary">Kembali</a>
     </form>
-
-    <br>
-    <a href="kategori_barang.php">Kembali ke Kategori Barang</a>
+    </div>
 </div>
-
-</body>
-</html>
+<?php include "layout/footer.php"; ?>
