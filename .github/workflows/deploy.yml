@@ -1,0 +1,34 @@
+name: PHP Native Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gudang-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to VPS
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy PHP Native
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /var/www/html/gudang
+
+          echo "=== UPDATE SOURCE ==="
+          git fetch origin main
+          git reset --hard origin/main
+
+          echo "=== CHECK PHP SYNTAX ==="
+          git ls-files -z -- '*.php' | xargs -0 -r -n1 php -l
+
+          echo "=== DEPLOY SUCCESS ==="
