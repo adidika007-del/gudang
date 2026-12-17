@@ -1,0 +1,451 @@
+
+/* =================================
+   RESET DAN DASAR
+================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #26344a;
+    line-height: 1.6;
+}
+
+/* =================================
+   SIDEBAR
+================================= */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #17243b;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 30px 20px;
+    color: white;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    font-size: 23px;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    color: #9ba9bd;
+    font-size: 12px;
+    margin: 8px 0 35px;
+}
+
+.sidebar a {
+    display: block;
+    color: #c5cede;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin-bottom: 9px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #304765;
+    color: white;
+}
+
+.sidebar a:hover {
+    transform: translateX(4px);
+}
+
+/* =================================
+   HALAMAN UTAMA
+================================= */
+.main {
+    margin-left: 250px;
+    padding: 35px;
+    min-height: 100vh;
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+header h1,
+.main h1 {
+    font-size: 27px;
+    color: #1e2d45;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+header p {
+    color: #8994a5;
+    margin-top: 8px;
+}
+
+.admin {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000008;
+    white-space: nowrap;
+}
+
+/* =================================
+   KARTU DASHBOARD
+================================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #00000008;
+    border: 1px solid #edf0f5;
+    transition: all 0.25s ease;
+    min-width: 0;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #00000012;
+}
+
+.card p {
+    color: #788397;
+    font-size: 14px;
+}
+
+.card h2 {
+    font-size: 30px;
+    margin: 15px 0;
+    color: #2459a6;
+}
+
+.card span {
+    font-size: 12px;
+    color: #8994a5;
+}
+
+.content {
+    background: white;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.content p {
+    margin-top: 15px;
+    color: #8994a5;
+}
+
+/* =================================
+   TABEL
+================================= */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 22px;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 22px;
+    border: 1px solid #edf0f5;
+}
+
+th {
+    background: #edf3fa;
+    color: #34445d;
+    font-size: 13px;
+    text-align: left;
+    padding: 17px 15px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background: #f8faff;
+}
+
+/* =================================
+   TOMBOL UMUM
+================================= */
+a {
+    color: #2463b4;
+}
+
+.main > a,
+form button {
+    display: inline-block;
+    background: #2463b4;
+    color: white;
+    text-decoration: none;
+    padding: 12px 19px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 12px;
+    transition: all 0.25s ease;
+}
+
+.main > a:hover,
+form button:hover {
+    background: #194d91;
+    transform: translateY(-2px);
+}
+
+.main > a[href*="tambah_"] {
+    font-weight: bold;
+    box-shadow: 0 3px 8px #2463b430;
+}
+
+/* =================================
+   TOMBOL EDIT DAN HAPUS
+================================= */
+td a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 2px;
+    transition: all 0.25s ease;
+}
+
+td a[href*="edit_"] {
+    background: #e6f0ff;
+    color: #2463b4;
+}
+
+td a[href*="edit_"]:hover {
+    background: #2463b4;
+    color: white;
+}
+
+td a[href*="hapus_"] {
+    background: #ffe8e8;
+    color: #d93636;
+}
+
+td a[href*="hapus_"]:hover {
+    background: #d93636;
+    color: white;
+}
+
+/* =================================
+   FORM INPUT
+================================= */
+form {
+    background: white;
+    padding: 30px;
+    margin-top: 20px;
+    border-radius: 14px;
+    border: 1px solid #edf0f5;
+    box-shadow: 0 4px 15px #00000008;
+    max-width: 650px;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #34445d;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    transition: all 0.25s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: #2463b4;
+    box-shadow: 0 0 0 3px #2463b420;
+}
+
+/* =================================
+   EFEK TOMBOL
+================================= */
+button:active,
+.main a:active,
+.sidebar a:active {
+    transform: scale(0.97);
+}
+
+/* =================================
+   TABLET
+================================= */
+@media (max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main {
+        padding: 25px;
+    }
+}
+
+/* =================================
+   RESPONSIVE HP
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* SIDEBAR DI BAGIAN ATAS */
+    .sidebar {
+        position: relative !important;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        height: auto !important;
+        padding: 18px 15px;
+        overflow: visible;
+        display: block;
+    }
+
+    .sidebar h2 {
+        font-size: 22px;
+        margin-bottom: 3px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        margin: 5px 0 15px;
+    }
+
+    /* MENU BERJAJAR KE SAMPING */
+    .sidebar a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        min-height: 40px;
+        padding: 10px 13px;
+        margin: 4px 3px;
+        font-size: 13px;
+        line-height: 1.3;
+        text-align: center;
+        white-space: nowrap;
+        border-radius: 7px;
+        transform: none !important;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sidebar a:hover,
+    .sidebar a:active {
+        transform: none !important;
+        background: #304765;
+        color: white;
+    }
+
+    .sidebar a.active {
+        background: #304765;
+        color: white;
+    }
+
+    /* KONTEN UTAMA */
+    .main {
+        position: relative;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 20px 15px;
+        min-height: auto;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    header h1,
+    .main h1 {
+        font-size: 22px;
+    }
+
+    /* KARTU DASHBOARD */
+    .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* FORM */
+    form {
+        width: 100%;
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    input,
+    select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* TABEL */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    /* LOGOUT */
+    .admin {
+        padding: 10px 15px;
+    }
+}
