@@ -24,9 +24,21 @@ jobs:
           set -euo pipefail
           cd /var/www/html/gudang
 
+          connection_backup="$(mktemp)"
+          has_connection=false
+          if [[ -f koneksi.php ]]; then
+            cp -p koneksi.php "$connection_backup"
+            has_connection=true
+          fi
+          trap 'rm -f "$connection_backup"' EXIT
+
           echo "=== UPDATE SOURCE ==="
           git fetch origin main
           git reset --hard origin/main
+
+          if [[ "$has_connection" == true ]]; then
+            cp -p "$connection_backup" koneksi.php
+          fi
 
           echo "=== CHECK PHP SYNTAX ==="
           git ls-files -z -- '*.php' | xargs -0 -r -n1 php -l
