@@ -2,7 +2,7 @@
         </div>
     </main>
     <footer class="app-footer">
-        <strong>Admin Gudang</strong>
+        <strong class="company-footer">PT Cahaya Seribu Dinar</strong>
         <span class="float-end d-none d-sm-inline">Sistem Manajemen Gudang</span>
     </footer>
 </div>

@@ -1,5 +1,7 @@
 
 <?php
+require_once "auth.php";
+requirePageAccess();
 include "koneksi.php";
 
 if (isset($_GET['id'])) {

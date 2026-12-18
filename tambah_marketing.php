@@ -1,11 +1,7 @@
 
 <?php
-session_start();
-
-if (!isset($_SESSION['username'])) {
-    header("Location: login.php");
-    exit;
-}
+require_once "auth.php";
+requirePageAccess();
 
 include "koneksi.php";
 
@@ -50,7 +46,7 @@ if (isset($_POST['simpan'])) {
 
     } else {
 
-$folder = "/Applications/XAMPP/xamppfiles/htdocs/login-admin/uploads/marketing/";
+$folder = __DIR__ . "/uploads/marketing/";
 
 if (!is_dir($folder)) {
     $pesan = "Folder tidak ditemukan: " . $folder;
@@ -83,11 +79,12 @@ if (!is_dir($folder)) {
                 $lokasi_foto = $folder . $nama_foto;
 
                 if (move_uploaded_file($_FILES['foto']['tmp_name'], $lokasi_foto)) {
+                    $user_id = (int) $_SESSION['user_id'];
 
                     $stmt = mysqli_prepare($koneksi, "
                         INSERT INTO marketing
-                        (nama_toko, tanggal, alamat_toko, nomor_hp, produk, jumlah, harga, penanggung_jawab, foto)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        (nama_toko, tanggal, alamat_toko, nomor_hp, produk, jumlah, harga, penanggung_jawab, foto, user_id)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ");
 
                     if (!$stmt) {
@@ -98,7 +95,7 @@ if (!is_dir($folder)) {
 
                         mysqli_stmt_bind_param(
                             $stmt,
-                            "sssssidss",
+                            "sssssidssi",
                             $nama_toko,
                             $tanggal,
                             $alamat_toko,
@@ -107,7 +104,8 @@ if (!is_dir($folder)) {
                             $jumlah,
                             $harga,
                             $penanggung_jawab,
-                            $nama_foto
+                            $nama_foto,
+                            $user_id
                         );
 
                         if (mysqli_stmt_execute($stmt)) {

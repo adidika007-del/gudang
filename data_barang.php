@@ -1,5 +1,7 @@
 
 <?php
+require_once "auth.php";
+requirePageAccess();
 include "koneksi.php";
 
 // Mengambil data barang dan kategori

@@ -40,6 +40,9 @@ jobs:
             cp -p "$connection_backup" koneksi.php
           fi
 
+          echo "=== APPLY DATABASE MIGRATIONS ==="
+          php migrations/add_marketing_user_id.php
+
           echo "=== CHECK PHP SYNTAX ==="
           git ls-files -z -- '*.php' | xargs -0 -r -n1 php -l
 

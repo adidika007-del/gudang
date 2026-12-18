@@ -1,11 +1,7 @@
 
 <?php
-session_start();
-
-if (!isset($_SESSION['username'])) {
-    header("Location: login.php");
-    exit;
-}
+require_once "auth.php";
+requirePageAccess();
 
 include "koneksi.php";
 
@@ -30,10 +26,10 @@ $total_keluar = mysqli_fetch_assoc(
 )['total'];
 ?>
 <?php
-$pageTitle = 'Dashboard';
+$pageTitle = 'Kelola Barang';
 include "layout/header.php";
 ?>
-<p class="text-body-secondary">Selamat datang di sistem manajemen gudang.</p>
+<p class="text-body-secondary">Selamat datang di sistem admin manajemen.</p>
 <div class="row">
     <div class="col-lg-3 col-6">
         <div class="small-box text-bg-primary">
@@ -50,7 +46,7 @@ include "layout/header.php";
         </div>
     </div>
     <div class="col-lg-3 col-6">
-        <div class="small-box text-bg-warning">
+<aside class="main-sidebar">        <div class="small-box text-bg-warning">
             <div class="inner"><h3><?= (int)$total_masuk ?></h3><p>Transaksi Barang Masuk</p></div>
             <i class="small-box-icon bi bi-box-arrow-in-down"></i>
             <a href="barang_masuk.php" class="small-box-footer link-dark link-underline-opacity-0">Lihat transaksi <i class="bi bi-arrow-right"></i></a>

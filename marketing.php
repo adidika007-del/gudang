@@ -1,18 +1,36 @@
 
 <?php
-session_start();
-
-if (!isset($_SESSION['username'])) {
-    header("Location: login.php");
-    exit;
-}
+require_once "auth.php";
+requirePageAccess();
 
 include "koneksi.php";
 
-$query = mysqli_query($koneksi, "
-    SELECT * FROM marketing
-    ORDER BY id_marketing DESC
-");
+if (($_SESSION['role'] ?? '') === 'admin') {
+    $query = mysqli_query($koneksi, "
+        SELECT * FROM marketing
+        ORDER BY id_marketing DESC
+    ");
+} else {
+    $user_id = (int) $_SESSION['user_id'];
+    $stmt = mysqli_prepare($koneksi, "
+        SELECT * FROM marketing
+        WHERE user_id = ?
+        ORDER BY id_marketing DESC
+    ");
+
+    if (!$stmt) {
+        die("Gagal menyiapkan data marketing: " . mysqli_error($koneksi));
+    }
+
+    mysqli_stmt_bind_param($stmt, "i", $user_id);
+
+    if (!mysqli_stmt_execute($stmt)) {
+        die("Gagal mengambil data marketing: " . mysqli_stmt_error($stmt));
+    }
+
+    $query = mysqli_stmt_get_result($stmt);
+    mysqli_stmt_close($stmt);
+}
 
 if (!$query) {
     die("Gagal mengambil data marketing: " . mysqli_error($koneksi));

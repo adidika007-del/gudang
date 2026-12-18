@@ -1,5 +1,7 @@
 
 <?php
+require_once "auth.php";
+requirePageAccess();
 include "koneksi.php";
 
 $query = mysqli_query($koneksi, "SELECT * FROM kategori");

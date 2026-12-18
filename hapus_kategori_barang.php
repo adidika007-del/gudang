@@ -1,4 +1,6 @@
 <?php
+require_once "auth.php";
+requirePageAccess();
 include "koneksi.php";
 
 $id = (int) $_GET['id'];

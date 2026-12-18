@@ -1,17 +1,20 @@
 <?php
+require_once __DIR__ . '/../auth.php';
 $pageTitle = $pageTitle ?? 'Admin Gudang';
 $useDataTables = $useDataTables ?? false;
+$homePage = roleHomePage($_SESSION['role'] ?? '') ?? 'login.php';
 ?>
 <!doctype html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($pageTitle) ?> | Admin Gudang</title>
+    <title><?= htmlspecialchars($pageTitle) ?> | PT Cahaya Seribu Dinar</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="adminlte/css/adminlte.min.css">
+    <link rel="stylesheet" href="layout/adminlte-overrides.css">
     <?php if ($useDataTables) { ?>
         <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.7/css/responsive.bootstrap5.min.css">
@@ -31,7 +34,7 @@ $useDataTables = $useDataTables ?? false;
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-end">
-                            <li class="breadcrumb-item"><a href="index.php">Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="<?= htmlspecialchars($homePage) ?>">Beranda</a></li>
                             <li class="breadcrumb-item active" aria-current="page"><?= htmlspecialchars($pageTitle) ?></li>
                         </ol>
                     </div>

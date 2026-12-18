@@ -12,8 +12,8 @@ if (session_status() === PHP_SESSION_ACTIVE) {
                     <i class="bi bi-list"></i>
                 </a>
             </li>
-            <li class="nav-item d-none d-md-block">
-                <a href="index.php" class="nav-link">Admin Gudang</a>
+            <li class="nav-item">
+                <a href="<?= htmlspecialchars($homePage) ?>" class="nav-link company-brand">PT Cahaya Seribu Dinar</a>
             </li>
         </ul>
         <ul class="navbar-nav ms-auto">

@@ -1,0 +1,85 @@
+.app-header {
+    background-color: #eaffef !important;
+}
+
+.company-brand {
+    color: #00a83b !important;
+    font-size: clamp(1rem, 2vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background-color: #eaffef !important;
+}
+
+.app-main,
+.login-page {
+    background-image: url('company-background-transparent.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto clamp(320px, 70vh, 620px);
+    background-attachment: fixed;
+}
+
+.login-page .login-box .card {
+    background-color: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
+}
+
+.company-footer {
+    color: #00a83b;
+    font-size: clamp(1rem, 1.8vw, 1.45rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.app-sidebar[data-bs-theme='light'] {
+    background-color: #c9edff !important;
+}
+
+.app-sidebar[data-bs-theme='light'] .sidebar-brand {
+    border-bottom-color: #a9d8f0;
+}
+
+.app-sidebar[data-bs-theme='light'] .sidebar-menu .nav-header {
+    color: #4b7790;
+}
+
+.app-sidebar[data-bs-theme='light'] .sidebar-menu .nav-link {
+    color: #214f68;
+}
+
+.app-sidebar[data-bs-theme='light'] .sidebar-menu .nav-link:hover {
+    background-color: #a8def7;
+    color: #123e59;
+}
+
+.app-sidebar[data-bs-theme='light'] .sidebar-wrapper .sidebar-menu > .nav-item > .nav-link.active {
+    background-color: #83d0f4;
+    color: #123e59;
+}
+
+@media (max-width: 575.98px) {
+    .company-brand {
+        font-size: 0.95rem;
+    }
+
+    .app-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .app-main,
+    .login-page {
+        background-attachment: scroll;
+    }
+}

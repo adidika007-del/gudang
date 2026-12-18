@@ -1,4 +1,6 @@
 <?php
+require_once "auth.php";
+requirePageAccess();
 $pageTitle = 'Pengaturan Sistem';
 include "layout/header.php";
 ?>
