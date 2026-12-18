@@ -1,11 +1,19 @@
-
 /* =================================
    RESET DAN DASAR
 ================================= */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+:root {
+    --brand-navy: #0f172a;
+    --brand-slate: #1e293b;
+    --brand-accent: #2563eb;
+    --brand-border: #e2e8f0;
 }
 
 .dt-container .dt-paging nav {
@@ -175,44 +183,139 @@ header p {
 }
 
 /* =================================
-   TABEL
+   TABEL MODERN & PROFESIONAL
 ================================= */
 .table-responsive {
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    overflow: visible;
+    overflow-x: auto;
     margin-top: 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #2563eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    padding: 4px 8px 10px;
 }
 
-table {
-    width: 100%;
+table,
+.table-responsive table,
+table.dataTable {
+    width: 100% !important;
     max-width: 100%;
-    border-collapse: collapse;
-    background: white;
-    margin-top: 22px;
-    border: 1px solid #edf0f5;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    background: #ffffff;
+    table-layout: auto;
+    text-align: left !important;
 }
 
-th {
-    background: #edf3fa;
-    color: #34445d;
-    font-size: 13px;
-    text-align: left;
-    padding: 17px 15px;
-    font-weight: bold;
+.table-responsive table {
+    margin-top: 0;
+}
+
+th,
+.table-responsive table th,
+table.dataTable thead th,
+table.dataTable thead td {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left !important;
+    padding: 12px 12px !important;
+    border-bottom: 2px solid #cbd5e1 !important;
     white-space: normal;
 }
 
-td {
-    padding: 15px;
-    border-bottom: 1px solid #edf0f5;
-    font-size: 14px;
-    vertical-align: middle;
+td,
+.table-responsive table td,
+table.dataTable tbody th,
+table.dataTable tbody td {
+    padding: 11px 12px !important;
+    border-bottom: 1px solid #eef2f6 !important;
+    font-size: 13.5px;
+    color: #334155;
+    text-align: left !important;
+    vertical-align: middle !important;
 }
 
-tr:hover td {
-    background: #f8faff;
+/* DataTables v2 header wrapper rata kiri */
+table.dataTable thead th .dt-column-header,
+table.dataTable thead th .dt-column-title,
+table.dataTable thead td .dt-column-header,
+table.dataTable thead td .dt-column-title {
+    justify-content: flex-start !important;
+    text-align: left !important;
+}
+
+/* Zebra striping tipis + hover halus */
+.table-responsive table tbody tr:nth-child(even) td,
+table.dataTable tbody tr:nth-child(even) td {
+    background: #f8fafc;
+}
+
+.table-responsive table tbody tr:hover td,
+table.dataTable tbody tr:hover td {
+    background: #eff6ff !important;
+    transition: background-color 0.15s ease;
+}
+
+/* Kolom No ringkas di pojok kiri & rata kiri */
+th:first-child,
+td:first-child,
+.table-responsive table th:first-child,
+.table-responsive table td:first-child,
+table.dataTable thead th:first-child,
+table.dataTable tbody td:first-child {
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 60px !important;
+    text-align: left !important;
+    white-space: nowrap;
+    padding: 10px 8px !important;
+    color: #64748b;
+    font-weight: 600;
+}
+
+/* Cegah class alignment menimpa tabel */
+.table-responsive .text-center,
+.table-responsive .text-end,
+table.dataTable .text-center,
+table.dataTable .text-end,
+table.dataTable th.dt-type-numeric,
+table.dataTable td.dt-type-numeric {
+    text-align: left !important;
+}
+
+/* Badge otomatis untuk status / stok */
+.tbl-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.tbl-badge--ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.tbl-badge--warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.tbl-badge--bad {
+    background: #fee2e2;
+    color: #991b1b;
 }
 
 /* =================================
@@ -254,8 +357,8 @@ form button:hover {
 td a {
     display: inline-block;
     text-decoration: none;
-    padding: 7px 13px;
-    border-radius: 6px;
+    padding: 5px 10px;
+    border-radius: 7px;
     font-size: 12px;
     font-weight: bold;
     margin: 2px;
@@ -263,22 +366,24 @@ td a {
 }
 
 td a[href*="edit_"] {
-    background: #e6f0ff;
-    color: #2463b4;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
 }
 
 td a[href*="edit_"]:hover {
-    background: #2463b4;
+    background: #2563eb;
     color: white;
 }
 
 td a[href*="hapus_"] {
-    background: #ffe8e8;
-    color: #d93636;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
 }
 
 td a[href*="hapus_"]:hover {
-    background: #d93636;
+    background: #dc2626;
     color: white;
 }
 
@@ -347,9 +452,7 @@ button:active,
 /* =================================
    RESPONSIVE HP
 ================================= */
-
 @media screen and (max-width: 767px) {
-
     body {
         width: 100%;
         overflow-x: hidden;
@@ -404,13 +507,9 @@ button:active,
     }
 
     .sidebar a:hover,
-    .sidebar a:active {
-        transform: none !important;
-        background: #304765;
-        color: white;
-    }
-
+    .sidebar a:active,
     .sidebar a.active {
+        transform: none !important;
         background: #304765;
         color: white;
     }
@@ -475,7 +574,6 @@ button:active,
         cursor: pointer;
     }
 
-    /* KONTEN UTAMA */
     .main {
         position: relative;
         width: 100% !important;
@@ -485,7 +583,6 @@ button:active,
         overflow-x: hidden;
     }
 
-    /* HEADER */
     header {
         display: flex;
         flex-wrap: wrap;
@@ -499,7 +596,6 @@ button:active,
         font-size: 22px;
     }
 
-    /* KARTU DASHBOARD */
     .cards {
         display: grid;
         grid-template-columns: 1fr;
@@ -511,7 +607,6 @@ button:active,
         padding: 20px;
     }
 
-    /* FORM */
     form {
         width: 100%;
         max-width: 100%;
@@ -524,26 +619,16 @@ button:active,
         max-width: 100%;
     }
 
-    /* LOGOUT */
     .admin {
         padding: 10px 15px;
     }
 }
 
 /* =================================
-   PENYESUAIAN RESPONSIVE TAMBAHAN
+   PENYESUAIAN DATATABLES & FILTER
 ================================= */
 img {
     max-width: 100%;
-}
-
-.table-responsive {
-    max-width: 100%;
-    border-radius: 10px;
-}
-
-.table-responsive table {
-    margin-top: 0;
 }
 
 .dt-container {
@@ -613,8 +698,8 @@ img {
     max-width: 100%;
     margin: 0;
     padding: 9px 11px;
-    border: 1px solid #dce2eb;
-    border-radius: 8px;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9px !important;
     background: white;
 }
 
@@ -645,19 +730,9 @@ img {
 }
 
 .dt-container .dt-paging .dt-paging-button.current {
-    border-color: #2463b4;
-    background: #2463b4;
+    border-color: #2563eb !important;
+    background: #2563eb !important;
     color: white !important;
-}
-
-.table-responsive table.dataTable thead th {
-    background: #edf3fa;
-    color: #34445d;
-}
-
-.table-responsive table.dataTable tbody td {
-    vertical-align: middle;
-    overflow-wrap: anywhere;
 }
 
 .table-responsive table.dataTable tbody tr.child > td {
@@ -757,37 +832,4 @@ img {
     .filter-form input {
         flex-basis: 100%;
     }
-}
-/* TABEL SELURUH APLIKASI */
-.table-responsive {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.table-responsive table {
-    width: 100% !important;
-    table-layout: auto;
-}
-
-/* Kolom nomor */
-.table-responsive table th:first-child,
-.table-responsive table td:first-child {
-    width: 45px !important;
-    min-width: 45px;
-    max-width: 45px;
-    text-align: center;
-    white-space: nowrap;
-    padding: 8px 4px;
-}
-
-/* Header tabel */
-.table-responsive table th {
-    padding: 10px 8px;
-    white-space: normal;
-}
-
-/* Isi tabel */
-.table-responsive table td {
-    padding: 9px 8px;
-    vertical-align: middle;
 }

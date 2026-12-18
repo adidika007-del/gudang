@@ -1,4 +1,4 @@
-            </div>
+</div>
         </div>
     </main>
     <footer class="app-footer">
@@ -19,7 +19,21 @@
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.bootstrap5.min.js"></script>
     <script src="https://cdn.datatables.net/responsive/3.0.7/js/dataTables.responsive.min.js"></script>
     <script src="https://cdn.datatables.net/responsive/3.0.7/js/responsive.bootstrap5.min.js"></script>
-    <script src="table-datatables.js?v=2"></script>
+    <script src="table-datatables.js?v=6"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!window.jQuery || !jQuery.fn || !jQuery.fn.DataTable) return;
+
+        jQuery('table.dataTable').each(function () {
+            const dt = jQuery(this).DataTable();
+            const total = dt.columns().count();
+            for (let i = 1; i < total; i++) {
+                dt.column(i).orderable(false);
+            }
+            dt.order([0, 'asc']).draw();
+        });
+    });
+    </script>
 <?php } ?>
 </body>
 </html>
