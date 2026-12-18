@@ -758,3 +758,36 @@ img {
         flex-basis: 100%;
     }
 }
+/* TABEL SELURUH APLIKASI */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-responsive table {
+    width: 100% !important;
+    table-layout: auto;
+}
+
+/* Kolom nomor */
+.table-responsive table th:first-child,
+.table-responsive table td:first-child {
+    width: 45px !important;
+    min-width: 45px;
+    max-width: 45px;
+    text-align: center;
+    white-space: nowrap;
+    padding: 8px 4px;
+}
+
+/* Header tabel */
+.table-responsive table th {
+    padding: 10px 8px;
+    white-space: normal;
+}
+
+/* Isi tabel */
+.table-responsive table td {
+    padding: 9px 8px;
+    vertical-align: middle;
+}
