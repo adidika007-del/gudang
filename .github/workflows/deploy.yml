@@ -42,6 +42,8 @@ jobs:
 
           echo "=== APPLY DATABASE MIGRATIONS ==="
           php migrations/add_marketing_user_id.php
+          php migrations/add_user_approval_status.php
+          php migrations/add_barang_keluar_penanggung_jawab.php
 
           echo "=== CHECK PHP SYNTAX ==="
           git ls-files -z -- '*.php' | xargs -0 -r -n1 php -l

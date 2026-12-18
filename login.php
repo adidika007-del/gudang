@@ -11,45 +11,82 @@ $pesan = "";
 if (isset($_POST['login'])) {
     $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
     $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
-    $stmt = mysqli_prepare(
-        $koneksi,
-        "SELECT id, username, password, nama_lengkap, role, status_verifikasi
-         FROM users WHERE username = ?"
-    );
+    $stmt = null;
 
-    if (!$stmt) {
-        die("Gagal menyiapkan login: " . mysqli_error($koneksi));
-    }
+    try {
+        $stmt = mysqli_prepare(
+            $koneksi,
+            "SELECT id, username, password, nama_lengkap, role, status_verifikasi
+             FROM users WHERE username = ?"
+        );
 
-    mysqli_stmt_bind_param($stmt, "s", $username);
-    if (!mysqli_stmt_execute($stmt)) {
-        $error = mysqli_stmt_error($stmt);
-        mysqli_stmt_close($stmt);
-        die("Gagal memeriksa akun: " . $error);
-    }
-
-    $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-    mysqli_stmt_close($stmt);
-
-    if ($user && password_verify($password, $user['password'])) {
-        if ($user['status_verifikasi'] === 'menunggu') {
-            $pesan = "Akun Anda masih menunggu verifikasi admin.";
-        } elseif ($user['status_verifikasi'] !== 'disetujui') {
-            $pesan = "Pendaftaran akun Anda ditolak. Silakan hubungi admin.";
-        } else {
-            session_regenerate_id(true);
-
-            $_SESSION['username'] = $user['username'];
-            $_SESSION['user_id'] = (int) $user['id'];
-            $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
-            $_SESSION['role'] = $user['role'];
-
-            if (!redirectToRoleHome()) {
-                $pesan = "Kategori akun tidak valid. Silakan hubungi administrator.";
-            }
+        if (!$stmt) {
+            throw new mysqli_sql_exception(mysqli_error($koneksi));
         }
-    } else {
-        $pesan = "Username atau password salah!";
+
+        mysqli_stmt_bind_param($stmt, "s", $username);
+        if (!mysqli_stmt_execute($stmt)) {
+            throw new mysqli_sql_exception(mysqli_stmt_error($stmt));
+        }
+
+        if (!mysqli_stmt_bind_result(
+            $stmt,
+            $userId,
+            $userUsername,
+            $userPasswordHash,
+            $userNamaLengkap,
+            $userRole,
+            $userStatusVerifikasi
+        )) {
+            throw new mysqli_sql_exception(mysqli_stmt_error($stmt));
+        }
+
+        $fetchResult = mysqli_stmt_fetch($stmt);
+        if ($fetchResult === false) {
+            throw new mysqli_sql_exception(mysqli_stmt_error($stmt));
+        }
+
+        $user = $fetchResult
+            ? [
+                'id' => $userId,
+                'username' => $userUsername,
+                'password' => $userPasswordHash,
+                'nama_lengkap' => $userNamaLengkap,
+                'role' => $userRole,
+                'status_verifikasi' => $userStatusVerifikasi,
+            ]
+            : null;
+
+        mysqli_stmt_close($stmt);
+        $stmt = null;
+
+        if ($user && password_verify($password, $user['password'])) {
+            if ($user['status_verifikasi'] === 'menunggu') {
+                $pesan = "Akun Anda masih menunggu verifikasi admin.";
+            } elseif ($user['status_verifikasi'] !== 'disetujui') {
+                $pesan = "Pendaftaran akun Anda ditolak. Silakan hubungi admin.";
+            } else {
+                session_regenerate_id(true);
+
+                $_SESSION['username'] = $user['username'];
+                $_SESSION['user_id'] = (int) $user['id'];
+                $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
+                $_SESSION['role'] = $user['role'];
+
+                if (!redirectToRoleHome()) {
+                    $pesan = "Kategori akun tidak valid. Silakan hubungi administrator.";
+                }
+            }
+        } else {
+            $pesan = "Username atau password salah!";
+        }
+    } catch (mysqli_sql_exception $exception) {
+        if ($stmt instanceof mysqli_stmt) {
+            mysqli_stmt_close($stmt);
+        }
+
+        error_log("Login database error: " . $exception->getMessage());
+        $pesan = "Login tidak dapat diproses saat ini. Silakan hubungi admin.";
     }
 }
 ?>
