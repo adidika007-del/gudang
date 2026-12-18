@@ -1,63 +1,76 @@
-
 <?php
 require_once "auth.php";
 requirePageAccess();
 
 include "koneksi.php";
 
-// Menghitung jumlah barang
-$total_barang = mysqli_fetch_assoc(
-    mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM barang")
-)['total'];
+$query = mysqli_query($koneksi, "
+    SELECT
+        b.id_barang,
+        b.kode_barang,
+        b.nama_barang,
+        b.satuan,
+        b.stok,
+        COALESCE(SUM(bk.jumlah), 0) AS total_keluar
+    FROM barang b
+    LEFT JOIN barang_keluar bk ON bk.id_barang = b.id_barang
+    GROUP BY b.id_barang, b.kode_barang, b.nama_barang, b.satuan, b.stok
+    ORDER BY b.nama_barang ASC
+");
 
-// Menghitung total stok
-$total_stok = mysqli_fetch_assoc(
-    mysqli_query($koneksi, "SELECT COALESCE(SUM(stok), 0) AS total FROM barang")
-)['total'];
+if (!$query) {
+    die("Gagal mengambil ringkasan stok barang: " . mysqli_error($koneksi));
+}
 
-// Menghitung transaksi barang masuk
-$total_masuk = mysqli_fetch_assoc(
-    mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM barang_masuk")
-)['total'];
-
-// Menghitung transaksi barang keluar
-$total_keluar = mysqli_fetch_assoc(
-    mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM barang_keluar")
-)['total'];
+$jumlahJenisBarang = mysqli_num_rows($query);
 ?>
 <?php
-$pageTitle = 'Kelola Barang';
+$pageTitle = 'Dashboard';
 include "layout/header.php";
 ?>
-<p class="text-body-secondary">Selamat datang di sistem admin manajemen.</p>
-<div class="row">
-    <div class="col-lg-3 col-6">
-        <div class="small-box text-bg-primary">
-            <div class="inner"><h3><?= (int)$total_barang ?></h3><p>Total Barang</p></div>
-            <i class="small-box-icon bi bi-box-seam"></i>
-            <a href="data_barang.php" class="small-box-footer link-light link-underline-opacity-0">Lihat data barang <i class="bi bi-arrow-right"></i></a>
-        </div>
+<section class="inventory-dashboard">
+    <div class="inventory-dashboard-heading">
+        <div class="inventory-dashboard-icon"><i class="bi bi-boxes"></i></div>
+        <h2>Persediaan Gudang</h2>
     </div>
-    <div class="col-lg-3 col-6">
-        <div class="small-box text-bg-success">
-            <div class="inner"><h3><?= (int)$total_stok ?></h3><p>Stok Tersedia</p></div>
-            <i class="small-box-icon bi bi-boxes"></i>
-            <a href="data_barang.php" class="small-box-footer link-light link-underline-opacity-0">Lihat stok <i class="bi bi-arrow-right"></i></a>
+
+    <?php if ($jumlahJenisBarang > 0) { ?>
+        <div class="inventory-item-grid">
+            <?php while ($data = mysqli_fetch_assoc($query)) { ?>
+                <?php $satuan = htmlspecialchars($data['satuan'] ?? '-'); ?>
+                <article class="inventory-item-card">
+                    <div class="inventory-item-heading">
+                        <div class="inventory-item-identity">
+                            <span class="inventory-item-code"><?= htmlspecialchars($data['kode_barang']) ?></span>
+                            <h3><?= htmlspecialchars($data['nama_barang']) ?></h3>
+                        </div>
+                        <span class="inventory-item-unit"><?= $satuan ?></span>
+                    </div>
+
+                    <div class="inventory-item-metrics">
+                        <div class="inventory-metric inventory-metric-stock">
+                            <span class="inventory-metric-label">Stok Saat Ini</span>
+                            <div class="inventory-metric-value <?= (int) $data['stok'] === 0 ? 'is-empty' : '' ?>">
+                                <strong><?= number_format((int) $data['stok'], 0, ',', '.') ?></strong>
+                                <span><?= $satuan ?></span>
+                            </div>
+                        </div>
+                        <div class="inventory-metric inventory-metric-outgoing">
+                            <span class="inventory-metric-label">Barang Keluar</span>
+                            <div class="inventory-metric-value">
+                                <strong><?= number_format((int) $data['total_keluar'], 0, ',', '.') ?></strong>
+                                <span><?= $satuan ?></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            <?php } ?>
         </div>
-    </div>
-    <div class="col-lg-3 col-6">
-<aside class="main-sidebar">        <div class="small-box text-bg-warning">
-            <div class="inner"><h3><?= (int)$total_masuk ?></h3><p>Transaksi Barang Masuk</p></div>
-            <i class="small-box-icon bi bi-box-arrow-in-down"></i>
-            <a href="barang_masuk.php" class="small-box-footer link-dark link-underline-opacity-0">Lihat transaksi <i class="bi bi-arrow-right"></i></a>
+    <?php } else { ?>
+        <div class="inventory-empty-state">
+            <i class="bi bi-inboxes" aria-hidden="true"></i>
+            <p>Belum ada barang yang terdaftar.</p>
         </div>
-    </div>
-    <div class="col-lg-3 col-6">
-        <div class="small-box text-bg-danger">
-            <div class="inner"><h3><?= (int)$total_keluar ?></h3><p>Transaksi Barang Keluar</p></div>
-            <i class="small-box-icon bi bi-box-arrow-up"></i>
-            <a href="barang_keluar.php" class="small-box-footer link-light link-underline-opacity-0">Lihat transaksi <i class="bi bi-arrow-right"></i></a>
-        </div>
-    </div>
-</div>
+    <?php } ?>
+</section>
 <?php include "layout/footer.php"; ?>

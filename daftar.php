@@ -14,76 +14,72 @@ $berhasil = "";
 // Proses pendaftaran
 if (isset($_POST['daftar'])) {
 
-    $username = trim($_POST['username']);
-    $password = $_POST['password'];
-    $konfirmasi = $_POST['konfirmasi_password'];
-    $role = $_POST['role'];
+    $nama_lengkap = is_string($_POST['nama_lengkap'] ?? null) ? trim($_POST['nama_lengkap']) : '';
+    $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+    $konfirmasi = is_string($_POST['konfirmasi_password'] ?? null) ? $_POST['konfirmasi_password'] : '';
+    $role = is_string($_POST['role'] ?? null) ? $_POST['role'] : '';
 
-    // Validasi username
-    if (strlen($username) < 3 || strlen($username) > 50) {
+    if ($nama_lengkap === '' || strlen($nama_lengkap) > 100) {
+        $pesan = "Nama lengkap wajib diisi dan maksimal 100 karakter.";
+    } elseif (strlen($username) < 3 || strlen($username) > 50) {
         $pesan = "Username harus terdiri dari 3 sampai 50 karakter!";
-    }
-
-    // Validasi password
-    elseif (strlen($password) < 8) {
+    } elseif (strlen($password) < 8) {
         $pesan = "Password minimal 8 karakter!";
-    }
-
-    // Validasi konfirmasi password
-    elseif ($password !== $konfirmasi) {
+    } elseif ($password !== $konfirmasi) {
         $pesan = "Konfirmasi password tidak sama!";
-    }
-
-    // Validasi kategori
-    elseif (!in_array($role, ['admin_gudang', 'marketing'], true)) {
+    } elseif (!in_array($role, ['admin_gudang', 'marketing'], true)) {
         $pesan = "Kategori akun tidak valid!";
-    }
-
-    else {
-
-        // Periksa username sudah digunakan atau belum
+    } else {
         $cek = mysqli_prepare(
             $koneksi,
             "SELECT id FROM users WHERE username = ?"
         );
 
+        if (!$cek) {
+            die("Gagal menyiapkan pemeriksaan username: " . mysqli_error($koneksi));
+        }
+
         mysqli_stmt_bind_param($cek, "s", $username);
-        mysqli_stmt_execute($cek);
+        if (!mysqli_stmt_execute($cek)) {
+            $error = mysqli_stmt_error($cek);
+            mysqli_stmt_close($cek);
+            die("Gagal memeriksa username: " . $error);
+        }
         mysqli_stmt_store_result($cek);
 
         if (mysqli_stmt_num_rows($cek) > 0) {
             $pesan = "Username sudah digunakan! Silakan gunakan username lain.";
         } else {
-
-            // Enkripsi password
             $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
-            // Nama lengkap sementara menggunakan username
-            $nama_lengkap = $username;
-
-            // Simpan akun baru
             $simpan = mysqli_prepare(
                 $koneksi,
-                "INSERT INTO users (username, password, nama_lengkap, role)
-                 VALUES (?, ?, ?, ?)"
+                "INSERT INTO users (username, password, nama_lengkap, role, status_verifikasi)
+                 VALUES (?, ?, ?, ?, 'menunggu')"
             );
 
-            mysqli_stmt_bind_param(
-                $simpan,
-                "ssss",
-                $username,
-                $password_hash,
-                $nama_lengkap,
-                $role
-            );
-
-            if (mysqli_stmt_execute($simpan)) {
-                $berhasil = "Pendaftaran berhasil! Silakan login menggunakan akun Anda.";
+            if (!$simpan) {
+                mysqli_stmt_close($cek);
+                die("Gagal menyiapkan pendaftaran akun: " . mysqli_error($koneksi));
             } else {
-                $pesan = "Pendaftaran gagal. Silakan coba kembali.";
-            }
+                mysqli_stmt_bind_param(
+                    $simpan,
+                    "ssss",
+                    $username,
+                    $password_hash,
+                    $nama_lengkap,
+                    $role
+                );
 
-            mysqli_stmt_close($simpan);
+                if (mysqli_stmt_execute($simpan)) {
+                    $berhasil = "Pendaftaran berhasil dan menunggu verifikasi admin sebelum dapat digunakan.";
+                } else {
+                    $pesan = "Pendaftaran gagal: " . mysqli_stmt_error($simpan);
+                }
+
+                mysqli_stmt_close($simpan);
+            }
         }
 
         mysqli_stmt_close($cek);
@@ -100,7 +96,7 @@ if (isset($_POST['daftar'])) {
 
     <title>Daftar Akun</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.6/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="adminlte/css/adminlte.min.css">
     <link rel="stylesheet" href="layout/adminlte-overrides.css">
@@ -145,6 +141,19 @@ if (isset($_POST['daftar'])) {
             <?php if (empty($berhasil)) { ?>
 
             <form method="POST">
+
+                <div class="input-group mb-3">
+                    <input type="text"
+                           name="nama_lengkap"
+                           class="form-control"
+                           placeholder="Nama Lengkap"
+                           maxlength="100"
+                           required>
+
+                    <div class="input-group-text">
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+                </div>
 
                 <div class="input-group mb-3">
                     <input type="text"

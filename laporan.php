@@ -7,11 +7,23 @@ include "koneksi.php";
 
 // Periode laporan
 $periode = $_GET['periode'] ?? 'semua';
+$tanggal_cari = is_string($_GET['tanggal'] ?? null) ? trim($_GET['tanggal']) : '';
 
 $pilihan = ['semua', 'harian', 'mingguan', 'bulanan', 'tahunan'];
 
-if (!in_array($periode, $pilihan)) {
+if (!in_array($periode, $pilihan, true)) {
     $periode = 'semua';
+}
+
+if (
+    !preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal_cari) ||
+    !checkdate(
+        (int) substr($tanggal_cari, 5, 2),
+        (int) substr($tanggal_cari, 8, 2),
+        (int) substr($tanggal_cari, 0, 4)
+    )
+) {
+    $tanggal_cari = '';
 }
 
 // Menentukan rentang tanggal
@@ -42,19 +54,32 @@ switch ($periode) {
         break;
 }
 
-// Kondisi tanggal
-$filterMasuk = "";
-$filterKeluar = "";
+$buatFilterTanggal = static function (string $alias) use (
+    $periode,
+    $tanggal_awal,
+    $tanggal_akhir,
+    $tanggal_cari
+): string {
+    $kondisi = [];
 
-if ($periode != 'semua') {
-    $filterMasuk = "WHERE tanggal BETWEEN '$tanggal_awal' AND '$tanggal_akhir'";
-    $filterKeluar = "WHERE tanggal BETWEEN '$tanggal_awal' AND '$tanggal_akhir'";
-}
+    if ($periode !== 'semua') {
+        $kondisi[] = "$alias.tanggal BETWEEN '$tanggal_awal' AND '$tanggal_akhir'";
+    }
+
+    if ($tanggal_cari !== '') {
+        $kondisi[] = "$alias.tanggal = '$tanggal_cari'";
+    }
+
+    return $kondisi ? 'WHERE ' . implode(' AND ', $kondisi) : '';
+};
+
+$filterMasuk = $buatFilterTanggal('bm');
+$filterKeluar = $buatFilterTanggal('bk');
 
 // Total barang masuk
 $resultMasuk = mysqli_query($koneksi, "
     SELECT COALESCE(SUM(jumlah), 0) AS total
-    FROM barang_masuk
+    FROM barang_masuk bm
     $filterMasuk
 ");
 
@@ -67,7 +92,7 @@ $masuk = mysqli_fetch_assoc($resultMasuk)['total'];
 // Total barang keluar
 $resultKeluar = mysqli_query($koneksi, "
     SELECT COALESCE(SUM(jumlah), 0) AS total
-    FROM barang_keluar
+    FROM barang_keluar bk
     $filterKeluar
 ");
 
@@ -165,7 +190,7 @@ include "layout/header.php";
 <div class="card mb-3">
     <div class="card-body">
     <form method="GET" class="row g-3 align-items-end">
-        <div class="col-md-4">
+        <div class="col-md-4 col-sm-6">
         <label for="periode" class="form-label">Pilih Periode</label>
         <select name="periode" id="periode" class="form-select">
             <option value="semua" <?= $periode == 'semua' ? 'selected' : '' ?>>
@@ -189,8 +214,13 @@ include "layout/header.php";
             </option>
         </select>
         </div>
+        <div class="col-md-4 col-sm-6">
+            <label for="tanggal" class="form-label">Tanggal</label>
+            <input type="date" name="tanggal" id="tanggal" class="form-control" value="<?= htmlspecialchars($tanggal_cari) ?>">
+        </div>
         <div class="col-md-auto">
             <button type="submit" class="btn btn-primary">Tampilkan</button>
+            <a href="laporan.php" class="btn btn-outline-secondary">Reset</a>
         </div>
     </form>
     </div>
@@ -198,16 +228,18 @@ include "layout/header.php";
 <div class="card mb-3">
     <div class="card-body">
     <p>
-        Periode:
-        <?= htmlspecialchars(ucfirst($periode)) ?><br>
-
         <?php if ($periode != 'semua') { ?>
+            Periode: <?= htmlspecialchars(ucfirst($periode)) ?><br>
             Tanggal Awal:
             <?= tanggalIndonesia($tanggal_awal) ?><br>
 
             Tanggal Akhir:
-            <?= tanggalIndonesia($tanggal_akhir) ?>
-        <?php } else { ?>
+            <?= tanggalIndonesia($tanggal_akhir) ?><br>
+        <?php } ?>
+
+        <?php if ($tanggal_cari !== '') { ?>
+            Tanggal: <?= tanggalIndonesia($tanggal_cari) ?>
+        <?php } elseif ($periode === 'semua') { ?>
             Menampilkan seluruh riwayat transaksi.
         <?php } ?>
     </p>

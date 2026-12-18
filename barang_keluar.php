@@ -96,6 +96,7 @@ include "layout/header.php";
                 <th>Nama Barang</th>
                 <th>Jumlah Keluar</th>
                 <th>Tanggal</th>
+                <th>Penanggung Jawab</th>
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -121,6 +122,8 @@ include "layout/header.php";
                     ? tanggalIndonesia($data['tanggal'])
                     : '-' ?>
             </td>
+
+            <td><?= !empty($data['penanggung_jawab']) ? htmlspecialchars($data['penanggung_jawab']) : '-' ?></td>
 
             <td>
                 <a class="btn btn-sm btn-outline-primary" href="edit_barang_keluar.php?id=<?= (int)$data['id_keluar'] ?>">

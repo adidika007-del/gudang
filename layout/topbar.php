@@ -13,18 +13,21 @@ if (session_status() === PHP_SESSION_ACTIVE) {
                 </a>
             </li>
             <li class="nav-item">
-                <a href="<?= htmlspecialchars($homePage) ?>" class="nav-link company-brand">PT Cahaya Seribu Dinar</a>
+                <a href="<?= htmlspecialchars($homePage) ?>" class="nav-link company-brand">
+                    <img src="layout/company-background-transparent.png" alt="" class="company-logo">
+                    <span>PT Cahaya Seribu Dinar</span>
+                </a>
             </li>
         </ul>
         <ul class="navbar-nav ms-auto">
-            <li class="nav-item d-flex align-items-center me-3">
+            <li class="nav-item d-flex align-items-center me-3 company-user">
                 <span class="text-body-secondary">
                     <?= htmlspecialchars($displayName) ?>
                 </span>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="logout.php">
-                    <i class="bi bi-box-arrow-right me-1"></i>Keluar
+                    <i class="bi bi-box-arrow-right me-1"></i><span class="logout-label">Keluar</span>
                 </a>
             </li>
         </ul>

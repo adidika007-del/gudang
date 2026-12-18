@@ -13,12 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     tables.forEach((table) => {
+        const isMarketingTable = table.classList.contains('marketing-table');
+
         new window.DataTable(table, {
             autoWidth: false,
             lengthMenu: [10, 25, 50, 100],
             order: [],
             pageLength: 10,
-            responsive: true,
+            responsive: !isMarketingTable,
             columnDefs: [
                 { responsivePriority: 1, targets: 0 }
             ],

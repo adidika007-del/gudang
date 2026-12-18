@@ -6,12 +6,21 @@ include "koneksi.php";
 $pesan = "";
 
 if (isset($_POST['simpan'])) {
-    $id_barang = (int) $_POST['id_barang'];
-    $jumlah = (int) $_POST['jumlah'];
-    $tanggal = $_POST['tanggal'];
+    $id_barang = (int) ($_POST['id_barang'] ?? 0);
+    $jumlah = (int) ($_POST['jumlah'] ?? 0);
+    $tanggal = is_string($_POST['tanggal'] ?? null) ? trim($_POST['tanggal']) : '';
+    $penanggung_jawab = is_string($_POST['penanggung_jawab'] ?? null)
+        ? trim($_POST['penanggung_jawab'])
+        : '';
+    $tanggalValid = preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)
+        && checkdate(
+            (int) substr($tanggal, 5, 2),
+            (int) substr($tanggal, 8, 2),
+            (int) substr($tanggal, 0, 4)
+        );
 
-    if ($jumlah <= 0) {
-        $pesan = "Jumlah harus lebih dari 0.";
+    if ($id_barang <= 0 || $jumlah <= 0 || !$tanggalValid || $penanggung_jawab === '') {
+        $pesan = "Nama barang, jumlah, tanggal, dan penanggung jawab wajib diisi dengan benar.";
     } else {
         mysqli_begin_transaction($koneksi);
 
@@ -30,24 +39,36 @@ if (isset($_POST['simpan'])) {
             mysqli_rollback($koneksi);
             $pesan = "Stok tidak mencukupi. Stok tersedia: " . $data['stok'];
         } else {
-            $simpan = mysqli_query($koneksi, "
-                INSERT INTO barang_keluar (id_barang, jumlah, tanggal)
-                VALUES ($id_barang, $jumlah, '$tanggal')
-            ");
+            $stmt = mysqli_prepare(
+                $koneksi,
+                "INSERT INTO barang_keluar (id_barang, jumlah, tanggal, penanggung_jawab)
+                 VALUES (?, ?, ?, ?)"
+            );
 
-            $update = mysqli_query($koneksi, "
-                UPDATE barang
-                SET stok = stok - $jumlah
-                WHERE id_barang = $id_barang
-            ");
-
-            if ($simpan && $update) {
-                mysqli_commit($koneksi);
-                header("Location: barang_keluar.php");
-                exit;
-            } else {
+            if (!$stmt) {
                 mysqli_rollback($koneksi);
-                $pesan = "Gagal menyimpan: " . mysqli_error($koneksi);
+                $pesan = "Gagal menyiapkan penyimpanan barang keluar: " . mysqli_error($koneksi);
+            } else {
+                mysqli_stmt_bind_param($stmt, "iiss", $id_barang, $jumlah, $tanggal, $penanggung_jawab);
+                $simpan = mysqli_stmt_execute($stmt);
+                $errorSimpan = $simpan ? '' : mysqli_stmt_error($stmt);
+                mysqli_stmt_close($stmt);
+
+                $update = $simpan && mysqli_query($koneksi, "
+                    UPDATE barang
+                    SET stok = stok - $jumlah
+                    WHERE id_barang = $id_barang
+                ");
+
+                if ($simpan && $update) {
+                    mysqli_commit($koneksi);
+                    header("Location: barang_keluar.php");
+                    exit;
+                }
+
+                $error = $simpan ? mysqli_error($koneksi) : $errorSimpan;
+                mysqli_rollback($koneksi);
+                $pesan = "Gagal menyimpan barang keluar: " . $error;
             }
         }
     }
@@ -79,6 +100,18 @@ include "layout/header.php";
                 </option>
             <?php } ?>
         </select>
+        </div>
+        <div class="mb-3">
+            <label for="penanggung_jawab" class="form-label">Penanggung Jawab</label>
+            <input
+                class="form-control"
+                type="text"
+                name="penanggung_jawab"
+                id="penanggung_jawab"
+                maxlength="100"
+                value="<?= htmlspecialchars($_SESSION['nama_lengkap'] ?? '') ?>"
+                required
+            >
         </div>
         <div class="mb-3">
             <label class="form-label">Jumlah Keluar</label>

@@ -11,6 +11,7 @@ if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 
 $id = (int) $_GET['id'];
 $pesan = "";
+$penanggung_jawab_form = '';
 
 // Mengambil data transaksi lama
 $query = mysqli_query($koneksi, "
@@ -23,6 +24,7 @@ $data = mysqli_fetch_assoc($query);
 if (!$data) {
     die("Data barang keluar tidak ditemukan.");
 }
+$penanggung_jawab_form = $data['penanggung_jawab'] ?? '';
 
 // Proses menyimpan perubahan
 if (isset($_POST['simpan'])) {
@@ -30,9 +32,17 @@ if (isset($_POST['simpan'])) {
     $id_barang_baru = (int) $_POST['id_barang'];
     $jumlah_baru = (int) $_POST['jumlah'];
     $tanggal_baru = $_POST['tanggal'];
+    $penanggung_jawab_form = is_string($_POST['penanggung_jawab'] ?? null)
+        ? trim($_POST['penanggung_jawab'])
+        : '';
 
-    if ($id_barang_baru <= 0 || $jumlah_baru <= 0 || empty($tanggal_baru)) {
-        $pesan = "Semua data harus diisi dengan benar.";
+    if (
+        $id_barang_baru <= 0 ||
+        $jumlah_baru <= 0 ||
+        empty($tanggal_baru) ||
+        $penanggung_jawab_form === ''
+    ) {
+        $pesan = "Semua data, termasuk penanggung jawab, harus diisi dengan benar.";
     } else {
 
         mysqli_begin_transaction($koneksi);
@@ -114,22 +124,30 @@ if (isset($_POST['simpan'])) {
             // Simpan perubahan transaksi
             $stmt = mysqli_prepare($koneksi, "
                 UPDATE barang_keluar
-                SET id_barang = ?, jumlah = ?, tanggal = ?
+                SET id_barang = ?, jumlah = ?, tanggal = ?, penanggung_jawab = ?
                 WHERE id_keluar = ?
             ");
 
+            if (!$stmt) {
+                throw new Exception("Gagal menyiapkan perubahan transaksi: " . mysqli_error($koneksi));
+            }
+
             mysqli_stmt_bind_param(
                 $stmt,
-                "iisi",
+                "iissi",
                 $id_barang_baru,
                 $jumlah_baru,
                 $tanggal_baru,
+                $penanggung_jawab_form,
                 $id
             );
 
             if (!mysqli_stmt_execute($stmt)) {
-                throw new Exception("Gagal menyimpan perubahan transaksi.");
+                $error = mysqli_stmt_error($stmt);
+                mysqli_stmt_close($stmt);
+                throw new Exception("Gagal menyimpan perubahan transaksi: " . $error);
             }
+            mysqli_stmt_close($stmt);
 
             mysqli_commit($koneksi);
 
@@ -188,6 +206,13 @@ include "layout/header.php";
         <label class="form-label">Tanggal</label>
         <input class="form-control" type="date" name="tanggal"
                value="<?= htmlspecialchars($data['tanggal']) ?>"
+               required>
+        </div>
+        <div class="mb-3">
+        <label for="penanggung_jawab" class="form-label">Penanggung Jawab</label>
+        <input class="form-control" type="text" name="penanggung_jawab"
+               id="penanggung_jawab" maxlength="100"
+               value="<?= htmlspecialchars($penanggung_jawab_form) ?>"
                required>
         </div>
         <button type="submit" name="simpan" class="btn btn-primary">Simpan Perubahan</button>

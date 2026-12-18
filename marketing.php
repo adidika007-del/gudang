@@ -41,13 +41,13 @@ $pageTitle = 'Data Marketing';
 $useDataTables = true;
 include "layout/header.php";
 ?>
-<div class="d-flex justify-content-end mb-3">
+<div class="d-flex justify-content-end mb-3 marketing-actions">
     <a href="tambah_marketing.php" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Marketing</a>
 </div>
 <div class="card">
     <div class="card-body">
-    <div class="table-responsive">
-        <table class="table table-striped table-hover align-middle">
+    <div class="table-responsive marketing-table-container">
+        <table class="table table-striped table-hover align-middle marketing-table">
             <thead>
                 <tr>
                     <th>No</th>
@@ -79,40 +79,41 @@ include "layout/header.php";
                 ?>
 
                 <tr>
-                    <td><?= $no++ ?></td>
+                    <td data-label="No"><?= $no++ ?></td>
 
-                    <td><?= htmlspecialchars($data['nama_toko']) ?></td>
+                    <td data-label="Nama Toko"><?= htmlspecialchars($data['nama_toko']) ?></td>
 
-                    <td>
+                    <td data-label="Tanggal">
                         <?= !empty($data['tanggal'])
                             ? date('d-m-Y', strtotime($data['tanggal']))
                             : '-' ?>
                     </td>
 
-                    <td><?= htmlspecialchars($data['alamat_toko']) ?></td>
+                    <td data-label="Alamat Toko"><?= htmlspecialchars($data['alamat_toko']) ?></td>
 
-                    <td><?= htmlspecialchars($data['nomor_hp']) ?></td>
+                    <td data-label="Nomor HP"><?= htmlspecialchars($data['nomor_hp']) ?></td>
 
-                    <td><?= htmlspecialchars($data['produk']) ?></td>
+                    <td data-label="Produk"><?= htmlspecialchars($data['produk']) ?></td>
 
-                    <td><?= number_format($data['jumlah'], 0, ',', '.') ?></td>
+                    <td data-label="Jumlah"><?= number_format($data['jumlah'], 0, ',', '.') ?></td>
 
-                    <td>
+                    <td data-label="Harga">
                         Rp <?= number_format($data['harga'], 0, ',', '.') ?>
                     </td>
 
-                    <td><?= htmlspecialchars($data['penanggung_jawab']) ?></td>
+                    <td data-label="Penanggung Jawab"><?= htmlspecialchars($data['penanggung_jawab']) ?></td>
 
-                    <td>
+                    <td data-label="Foto">
                         <?php if ($nama_file != "" && is_file($lokasi_foto)) { ?>
 
                             <a href="<?= htmlspecialchars($url_foto) ?>" target="_blank">
                                 <img
                                     src="<?= htmlspecialchars($url_foto) ?>"
-                                    alt="Foto Marketing"
-                                    class="img-thumbnail"
-                                    width="80"
-                                    height="80"
+                                    alt="Foto marketing di <?= htmlspecialchars($data['nama_toko']) ?>"
+                                    class="img-thumbnail marketing-photo"
+                                    width="56"
+                                    height="56"
+                                    loading="lazy"
                                 >
                             </a>
 
@@ -122,7 +123,7 @@ include "layout/header.php";
                         <?php } ?>
                     </td>
 
-                    <td>
+                    <td data-label="Aksi">
                         <a
                             class="btn btn-sm btn-outline-danger"
                             href="hapus_marketing.php?id=<?= (int)$data['id_marketing'] ?>"

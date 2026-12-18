@@ -9,28 +9,44 @@ if (isset($_SESSION['username'])) {
 $pesan = "";
 
 if (isset($_POST['login'])) {
-    $username = mysqli_real_escape_string(
-        $koneksi, $_POST['username']
-    );
-    $password = $_POST['password'];
-
-    $query = mysqli_query(
+    $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+    $stmt = mysqli_prepare(
         $koneksi,
-        "SELECT * FROM users WHERE username='$username'"
+        "SELECT id, username, password, nama_lengkap, role, status_verifikasi
+         FROM users WHERE username = ?"
     );
 
-    $user = mysqli_fetch_assoc($query);
+    if (!$stmt) {
+        die("Gagal menyiapkan login: " . mysqli_error($koneksi));
+    }
+
+    mysqli_stmt_bind_param($stmt, "s", $username);
+    if (!mysqli_stmt_execute($stmt)) {
+        $error = mysqli_stmt_error($stmt);
+        mysqli_stmt_close($stmt);
+        die("Gagal memeriksa akun: " . $error);
+    }
+
+    $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+    mysqli_stmt_close($stmt);
 
     if ($user && password_verify($password, $user['password'])) {
-        session_regenerate_id(true);
+        if ($user['status_verifikasi'] === 'menunggu') {
+            $pesan = "Akun Anda masih menunggu verifikasi admin.";
+        } elseif ($user['status_verifikasi'] !== 'disetujui') {
+            $pesan = "Pendaftaran akun Anda ditolak. Silakan hubungi admin.";
+        } else {
+            session_regenerate_id(true);
 
-        $_SESSION['username'] = $user['username'];
-        $_SESSION['user_id'] = (int) $user['id'];
-        $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
-        $_SESSION['role'] = $user['role'];
+            $_SESSION['username'] = $user['username'];
+            $_SESSION['user_id'] = (int) $user['id'];
+            $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
+            $_SESSION['role'] = $user['role'];
 
-        if (!redirectToRoleHome()) {
-            $pesan = "Kategori akun tidak valid. Silakan hubungi administrator.";
+            if (!redirectToRoleHome()) {
+                $pesan = "Kategori akun tidak valid. Silakan hubungi administrator.";
+            }
         }
     } else {
         $pesan = "Username atau password salah!";
@@ -45,7 +61,7 @@ if (isset($_POST['login'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login Gudang</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.2.6/index.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="adminlte/css/adminlte.min.css">
     <link rel="stylesheet" href="layout/adminlte-overrides.css">

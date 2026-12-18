@@ -8,29 +8,39 @@ error_reporting(E_ALL);
 
 include "koneksi.php";
 
+$satuanPilihan = ['kg', 'pcs', 'box'];
+$satuan = '';
+$pesan = '';
+
 if (isset($_POST['simpan'])) {
 
     $kode = $_POST['kode_barang'];
     $nama = $_POST['nama_barang'];
     $kategori = $_POST['id_kategori'];
-    $satuan = $_POST['satuan'];
+    $satuan = is_string($_POST['satuan'] ?? null)
+        ? strtolower(trim($_POST['satuan']))
+        : '';
     $stok = $_POST['stok'];
 
     // Hilangkan tulisan Rp dan tanda titik
     $harga = (int) preg_replace('/[^0-9]/', '', $_POST['harga']);
 
-    $query = mysqli_query($koneksi, "
-        INSERT INTO barang
-        (kode_barang, nama_barang, id_kategori, satuan, stok, harga)
-        VALUES
-        ('$kode', '$nama', '$kategori', '$satuan', '$stok', '$harga')
-    ");
-
-    if ($query) {
-        header("Location: data_barang.php");
-        exit;
+    if (!in_array($satuan, $satuanPilihan, true)) {
+        $pesan = "Pilih satuan kg, pcs, atau box.";
     } else {
-        echo "Gagal menambahkan barang: " . mysqli_error($koneksi);
+        $query = mysqli_query($koneksi, "
+            INSERT INTO barang
+            (kode_barang, nama_barang, id_kategori, satuan, stok, harga)
+            VALUES
+            ('$kode', '$nama', '$kategori', '$satuan', '$stok', '$harga')
+        ");
+
+        if ($query) {
+            header("Location: data_barang.php");
+            exit;
+        }
+
+        $pesan = "Gagal menambahkan barang: " . mysqli_error($koneksi);
     }
 }
 ?>
@@ -40,6 +50,9 @@ include "layout/header.php";
 ?>
 <div class="card">
     <div class="card-body">
+    <?php if ($pesan !== '') { ?>
+        <div class="alert alert-danger" role="alert"><?= htmlspecialchars($pesan) ?></div>
+    <?php } ?>
     <form method="POST">
         <div class="mb-3">
             <label class="form-label">Kode Barang</label>
@@ -67,8 +80,15 @@ include "layout/header.php";
             </select>
         </div>
         <div class="mb-3">
-            <label class="form-label">Satuan</label>
-            <input class="form-control" type="text" name="satuan" placeholder="Contoh: Pcs, Box, Kg">
+            <label for="satuan" class="form-label">Satuan</label>
+            <select class="form-select" name="satuan" id="satuan" required>
+                <option value="">Pilih Satuan</option>
+                <?php foreach ($satuanPilihan as $pilihan) { ?>
+                    <option value="<?= $pilihan ?>" <?= $satuan === $pilihan ? 'selected' : '' ?>>
+                        <?= $pilihan ?>
+                    </option>
+                <?php } ?>
+            </select>
         </div>
         <div class="mb-3">
             <label class="form-label">Stok</label>

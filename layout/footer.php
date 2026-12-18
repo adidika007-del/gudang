@@ -2,8 +2,11 @@
         </div>
     </main>
     <footer class="app-footer">
-        <strong class="company-footer">PT Cahaya Seribu Dinar</strong>
-        <span class="float-end d-none d-sm-inline">Sistem Manajemen Gudang</span>
+        <div class="company-contact">
+            <address class="company-address">V9JV+J63, Karangtolo, Lerep, Kec. Ungaran Bar., Kabupaten Semarang, Jawa Tengah 50519</address>
+            <a class="company-phone" href="tel:085876076839">085876076839</a>
+        </div>
+        <span class="float-end d-none d-sm-inline">Admin</span>
     </footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>

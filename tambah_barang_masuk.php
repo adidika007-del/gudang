@@ -5,60 +5,101 @@ requirePageAccess();
 include "koneksi.php";
 
 $pesan = "";
+$id_barang_form = 0;
 
 if (isset($_POST['simpan'])) {
-    $nama_barang = trim($_POST['nama_barang']);
+    $id_barang = (int) ($_POST['id_barang'] ?? 0);
+    $id_barang_form = $id_barang;
     $jumlah = (int) $_POST['jumlah'];
-    $tanggal = $_POST['tanggal'];
+    $tanggal = is_string($_POST['tanggal'] ?? null) ? trim($_POST['tanggal']) : '';
+    $tanggalValid = preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)
+        && checkdate(
+            (int) substr($tanggal, 5, 2),
+            (int) substr($tanggal, 8, 2),
+            (int) substr($tanggal, 0, 4)
+        );
 
-    // Mencari ID barang berdasarkan nama
-    $stmt = mysqli_prepare($koneksi,
-        "SELECT id_barang FROM barang WHERE nama_barang = ?"
-    );
-
-    mysqli_stmt_bind_param($stmt, "s", $nama_barang);
-    mysqli_stmt_execute($stmt);
-
-    $hasil = mysqli_stmt_get_result($stmt);
-    $barang_data = mysqli_fetch_assoc($hasil);
-
-    if (!$barang_data) {
-        $pesan = "Nama barang belum terdaftar di Data Barang!";
+    if ($id_barang < 1) {
+        $pesan = "Pilih barang dari Data Barang.";
     } elseif ($jumlah < 1) {
         $pesan = "Jumlah barang harus lebih dari 0!";
-    } elseif (empty($tanggal)) {
-        $pesan = "Tanggal harus diisi!";
+    } elseif (!$tanggalValid) {
+        $pesan = "Tanggal masuk tidak valid.";
     } else {
-        $id_barang = $barang_data['id_barang'];
+        $stmt = mysqli_prepare($koneksi, "SELECT id_barang FROM barang WHERE id_barang = ?");
+        if (!$stmt) {
+            die("Gagal menyiapkan pemeriksaan barang: " . mysqli_error($koneksi));
+        }
 
-        mysqli_begin_transaction($koneksi);
+        mysqli_stmt_bind_param($stmt, "i", $id_barang);
+        if (!mysqli_stmt_execute($stmt)) {
+            $error = mysqli_stmt_error($stmt);
+            mysqli_stmt_close($stmt);
+            die("Gagal memeriksa barang: " . $error);
+        }
 
-        $simpan = mysqli_query($koneksi, "
-            INSERT INTO barang_masuk
-            (id_barang, jumlah, tanggal)
-            VALUES ('$id_barang', '$jumlah', '$tanggal')
-        ");
+        $barang_data = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+        mysqli_stmt_close($stmt);
 
-        $update = mysqli_query($koneksi, "
-            UPDATE barang
-            SET stok = stok + $jumlah
-            WHERE id_barang = '$id_barang'
-        ");
-
-        if ($simpan && $update) {
-            mysqli_commit($koneksi);
-            header("Location: barang_masuk.php");
-            exit;
+        if (!$barang_data) {
+            $pesan = "Barang tidak ditemukan di Data Barang.";
         } else {
+            $stmtSimpan = mysqli_prepare(
+                $koneksi,
+                "INSERT INTO barang_masuk (id_barang, jumlah, tanggal) VALUES (?, ?, ?)"
+            );
+            $stmtUpdate = mysqli_prepare(
+                $koneksi,
+                "UPDATE barang SET stok = stok + ? WHERE id_barang = ?"
+            );
+
+            if (!$stmtSimpan || !$stmtUpdate) {
+                $error = mysqli_error($koneksi);
+                if ($stmtSimpan) {
+                    mysqli_stmt_close($stmtSimpan);
+                }
+                if ($stmtUpdate) {
+                    mysqli_stmt_close($stmtUpdate);
+                }
+                die("Gagal menyiapkan penyimpanan barang masuk: " . $error);
+            }
+
+            if (!mysqli_begin_transaction($koneksi)) {
+                $error = mysqli_error($koneksi);
+                mysqli_stmt_close($stmtSimpan);
+                mysqli_stmt_close($stmtUpdate);
+                die("Gagal memulai penyimpanan barang masuk: " . $error);
+            }
+
+            mysqli_stmt_bind_param($stmtSimpan, "iis", $id_barang, $jumlah, $tanggal);
+            mysqli_stmt_bind_param($stmtUpdate, "ii", $jumlah, $id_barang);
+            $simpan = mysqli_stmt_execute($stmtSimpan);
+            $update = $simpan && mysqli_stmt_execute($stmtUpdate)
+                && mysqli_stmt_affected_rows($stmtUpdate) === 1;
+
+            if ($simpan && $update) {
+                mysqli_commit($koneksi);
+                mysqli_stmt_close($stmtSimpan);
+                mysqli_stmt_close($stmtUpdate);
+                header("Location: barang_masuk.php");
+                exit;
+            }
+
+            $error = $simpan ? mysqli_stmt_error($stmtUpdate) : mysqli_stmt_error($stmtSimpan);
             mysqli_rollback($koneksi);
-            $pesan = "Gagal menyimpan barang masuk!";
+            mysqli_stmt_close($stmtSimpan);
+            mysqli_stmt_close($stmtUpdate);
+            $pesan = "Gagal menyimpan barang masuk: " . $error;
         }
     }
 }
 
 $barang = mysqli_query($koneksi,
-    "SELECT nama_barang FROM barang ORDER BY nama_barang ASC"
+    "SELECT id_barang, nama_barang FROM barang ORDER BY nama_barang ASC"
 );
+if (!$barang) {
+    die("Gagal mengambil daftar barang: " . mysqli_error($koneksi));
+}
 ?>
 <?php
 $pageTitle = 'Tambah Barang Masuk';
@@ -74,22 +115,15 @@ include "layout/header.php";
 
     <form method="POST">
         <div class="mb-3">
-        <label class="form-label">Nama Barang</label>
-        <input
-            class="form-control"
-            type="text"
-            name="nama_barang"
-            list="daftar_barang"
-            placeholder="Ketik nama barang..."
-            autocomplete="off"
-            required
-        >
-
-        <datalist id="daftar_barang">
+        <label for="id_barang" class="form-label">Nama Barang</label>
+        <select class="form-select" name="id_barang" id="id_barang" required>
+            <option value="">Pilih Barang</option>
             <?php while ($data = mysqli_fetch_assoc($barang)) { ?>
-                <option value="<?= htmlspecialchars($data['nama_barang']) ?>">
+                <option value="<?= (int) $data['id_barang'] ?>" <?= $id_barang_form === (int) $data['id_barang'] ? 'selected' : '' ?>>
+                    <?= htmlspecialchars($data['nama_barang']) ?>
+                </option>
             <?php } ?>
-        </datalist>
+        </select>
         </div>
         <div class="mb-3">
             <label class="form-label">Jumlah Masuk</label>
