@@ -111,7 +111,7 @@ if (isset($_POST['login'])) {
 
             <div class="card-header text-center">
                 <a href="login.php" class="h1 text-decoration-none">
-                    <b>ADMIN</b> GUDANG
+                    <b>ADMIN</b>
                 </a>
             </div>
 
