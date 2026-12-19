@@ -256,7 +256,7 @@ include "layout/header.php";
     <div class="card-header"><h2 class="card-title">Rincian Transaksi</h2></div>
     <div class="card-body">
     <div class="table-responsive">
-        <table class="table table-striped table-hover align-middle js-export-table">
+        <table class="table table-striped table-hover align-middle js-export-table report-table">
             <thead>
                 <tr>
                     <th>No</th>

@@ -843,6 +843,50 @@ body {
     .marketing-table tbody td.dt-empty::before {
         content: none;
     }
+
+    :is(.report-table, .transaction-table) tbody tr.child .dtr-details {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    :is(.report-table, .transaction-table) tbody tr.child .dtr-details > li {
+        display: grid;
+        grid-template-columns: 10rem minmax(0, 1fr);
+        align-items: start;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid #edf0f3;
+    }
+
+    :is(.report-table, .transaction-table) tbody tr.child .dtr-title {
+        display: block;
+        grid-column: 1;
+        position: relative;
+        width: 100%;
+        padding-right: 0.75rem;
+        font-weight: 700;
+        text-align: left;
+        white-space: normal;
+    }
+
+    :is(.report-table, .transaction-table) tbody tr.child .dtr-title::after {
+        content: ':';
+        position: absolute;
+        right: 0;
+    }
+
+    :is(.report-table, .transaction-table) tbody tr.child .dtr-data {
+        grid-column: 2;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    :is(.report-table, .transaction-table) tbody tr.child .dtr-details > li:last-child {
+        border-bottom: 0;
+    }
 }
 
 /* Finish the dark theme after page-specific component styles. */
@@ -1217,6 +1261,13 @@ body {
     background: #202d25 !important;
     border-right: 1px solid #35483b;
     box-shadow: 3px 0 12px rgba(20, 36, 26, 0.1);
+}
+
+/* Keep the responsive row expander easy to spot on every DataTable. */
+.app-main table.dataTable.dtr-inline.collapsed tbody td.dtr-control::before,
+.app-main table.dataTable.dtr-inline.collapsed tbody th.dtr-control::before {
+    border-left-color: #0d6efd !important;
+    color: #0d6efd !important;
 }
 
 .app-sidebar[data-bs-theme='light'] .sidebar-brand {

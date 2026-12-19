@@ -38,7 +38,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const isMarketingTable = table.classList.contains('marketing-table');
+        const isReportTable = table.classList.contains('report-table');
+        const isTransactionTable = table.classList.contains('transaction-table');
         const marketingMobileQuery = isMarketingTable
+            ? window.matchMedia('(max-width: 767px)')
+            : null;
+        const reportMobileQuery = isReportTable
+            ? window.matchMedia('(max-width: 767px)')
+            : null;
+        const transactionMobileQuery = isTransactionTable
             ? window.matchMedia('(max-width: 767px)')
             : null;
         const updateMarketingDetailColumns = () => {
@@ -48,6 +56,24 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
         updateMarketingDetailColumns();
+        const updateReportDetailColumns = () => {
+            if (!reportMobileQuery) return;
+            theadRow.querySelectorAll('th').forEach((th, index) => {
+                const showOnMobile = index === 0 || index === 1 || index === 3;
+                th.classList.toggle('all', reportMobileQuery.matches && showOnMobile);
+                th.classList.toggle('none', reportMobileQuery.matches && !showOnMobile);
+            });
+        };
+        updateReportDetailColumns();
+        const updateTransactionDetailColumns = () => {
+            if (!transactionMobileQuery) return;
+            theadRow.querySelectorAll('th').forEach((th, index) => {
+                const showOnMobile = index === 0 || index === 2 || index === 4;
+                th.classList.toggle('all', transactionMobileQuery.matches && showOnMobile);
+                th.classList.toggle('none', transactionMobileQuery.matches && !showOnMobile);
+            });
+        };
+        updateTransactionDetailColumns();
 
         const options = {
             autoWidth: false,
@@ -128,6 +154,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (marketingMobileQuery) {
             marketingMobileQuery.addEventListener('change', () => {
                 updateMarketingDetailColumns();
+                dt.responsive.rebuild();
+                dt.responsive.recalc();
+            });
+        }
+
+        if (reportMobileQuery) {
+            reportMobileQuery.addEventListener('change', () => {
+                updateReportDetailColumns();
+                dt.responsive.rebuild();
+                dt.responsive.recalc();
+            });
+        }
+
+        if (transactionMobileQuery) {
+            transactionMobileQuery.addEventListener('change', () => {
+                updateTransactionDetailColumns();
                 dt.responsive.rebuild();
                 dt.responsive.recalc();
             });

@@ -16,7 +16,7 @@ $homePage = roleHomePage($_SESSION['role'] ?? '') ?? 'login.php';
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="adminlte/css/adminlte.min.css">
-    <link rel="stylesheet" href="layout/adminlte-overrides.css?v=27">
+    <link rel="stylesheet" href="layout/adminlte-overrides.css?v=29">
     <?php if ($useDataTables) { ?>
         <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.7/css/responsive.bootstrap5.min.css">
