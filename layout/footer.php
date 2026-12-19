@@ -27,7 +27,7 @@
         <script src="https://cdn.datatables.net/buttons/3.2.5/js/buttons.bootstrap5.min.js"></script>
         <script src="https://cdn.datatables.net/buttons/3.2.5/js/buttons.html5.min.js"></script>
     <?php } ?>
-    <script src="table-datatables.js?v=8"></script>
+    <script src="table-datatables.js?v=14"></script>
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         if (!window.jQuery || !jQuery.fn || !jQuery.fn.DataTable) return;

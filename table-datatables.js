@@ -37,6 +37,18 @@ document.addEventListener('DOMContentLoaded', () => {
             otherCols.push(i);
         }
 
+        const isMarketingTable = table.classList.contains('marketing-table');
+        const marketingMobileQuery = isMarketingTable
+            ? window.matchMedia('(max-width: 767px)')
+            : null;
+        const updateMarketingDetailColumns = () => {
+            if (!marketingMobileQuery) return;
+            theadRow.querySelectorAll('th').forEach((th, index) => {
+                th.classList.toggle('none', index > 1 && marketingMobileQuery.matches);
+            });
+        };
+        updateMarketingDetailColumns();
+
         const options = {
             autoWidth: false,
             pageLength: 10,
@@ -46,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
             responsive: {
                 details: {
                     type: 'inline',
-                    target: 'tr'
+                    target: isMarketingTable ? 'td.dtr-control' : 'tr'
                 }
             },
             columnDefs: [
@@ -112,6 +124,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const dt = new window.DataTable(table, options);
+
+        if (marketingMobileQuery) {
+            marketingMobileQuery.addEventListener('change', () => {
+                updateMarketingDetailColumns();
+                dt.responsive.rebuild();
+                dt.responsive.recalc();
+            });
+        }
 
         const applyLeftAlign = () => {
             const wrapper = table.closest('.dt-container') || table;

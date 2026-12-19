@@ -101,7 +101,7 @@ include "layout/header.php";
                         Rp <?= number_format($data['harga'], 0, ',', '.') ?>
                     </td>
 
-                    <td data-label="Penanggung Jawab"><span class="marketing-answer"><?= htmlspecialchars($data['penanggung_jawab']) ?></span></td>
+                    <td data-label="Penanggung Jawab"><span class="marketing-answer marketing-responsible-answer"><?= htmlspecialchars($data['penanggung_jawab']) ?></span></td>
 
                     <td data-label="Foto">
                         <?php if ($nama_file != "" && is_file($lokasi_foto)) { ?>
