@@ -81,7 +81,7 @@ include "layout/header.php";
                 <tr>
                     <td data-label="No"><?= $no++ ?></td>
 
-                    <td data-label="Nama Toko"><?= htmlspecialchars($data['nama_toko']) ?></td>
+                    <td data-label="Nama Toko"><span class="marketing-answer"><?= htmlspecialchars($data['nama_toko']) ?></span></td>
 
                     <td data-label="Tanggal">
                         <?= !empty($data['tanggal'])
@@ -89,11 +89,11 @@ include "layout/header.php";
                             : '-' ?>
                     </td>
 
-                    <td data-label="Alamat Toko"><?= htmlspecialchars($data['alamat_toko']) ?></td>
+                    <td data-label="Alamat Toko"><span class="marketing-answer"><?= htmlspecialchars($data['alamat_toko']) ?></span></td>
 
-                    <td data-label="Nomor HP"><?= htmlspecialchars($data['nomor_hp']) ?></td>
+                    <td data-label="Nomor HP"><span class="marketing-answer"><?= htmlspecialchars($data['nomor_hp']) ?></span></td>
 
-                    <td data-label="Produk"><?= htmlspecialchars($data['produk']) ?></td>
+                    <td data-label="Produk"><span class="marketing-answer"><?= htmlspecialchars($data['produk']) ?></span></td>
 
                     <td data-label="Jumlah"><?= number_format($data['jumlah'], 0, ',', '.') ?></td>
 
@@ -101,7 +101,7 @@ include "layout/header.php";
                         Rp <?= number_format($data['harga'], 0, ',', '.') ?>
                     </td>
 
-                    <td data-label="Penanggung Jawab"><?= htmlspecialchars($data['penanggung_jawab']) ?></td>
+                    <td data-label="Penanggung Jawab"><span class="marketing-answer"><?= htmlspecialchars($data['penanggung_jawab']) ?></span></td>
 
                     <td data-label="Foto">
                         <?php if ($nama_file != "" && is_file($lokasi_foto)) { ?>

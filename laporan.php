@@ -185,6 +185,7 @@ function tanggalIndonesia($tanggal) {
 <?php
 $pageTitle = 'Laporan Gudang';
 $useDataTables = true;
+$useDataTablesExport = true;
 include "layout/header.php";
 ?>
 <div class="card mb-3">
@@ -255,7 +256,7 @@ include "layout/header.php";
     <div class="card-header"><h2 class="card-title">Rincian Transaksi</h2></div>
     <div class="card-body">
     <div class="table-responsive">
-        <table class="table table-striped table-hover align-middle">
+        <table class="table table-striped table-hover align-middle js-export-table">
             <thead>
                 <tr>
                     <th>No</th>

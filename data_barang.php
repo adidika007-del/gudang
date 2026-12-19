@@ -18,7 +18,6 @@ $useDataTables = true;
 include "layout/header.php";
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <p class="text-body-secondary mb-0">Daftar seluruh barang di gudang.</p>
     <a href="tambah_barang.php" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Barang</a>
 </div>
 <div class="card">

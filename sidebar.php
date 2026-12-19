@@ -76,14 +76,6 @@ $isBarangKeluarActive = in_array($halaman, [
 
                 <?php if ($isAdmin) { ?>
                 <li class="nav-item">
-                    <a href="verifikasi_akun.php"
-                       class="nav-link <?= $halaman == 'verifikasi_akun.php' ? 'active' : '' ?>">
-                        <i class="nav-icon bi bi-person-check"></i>
-                        <p>Verifikasi Akun</p>
-                    </a>
-                </li>
-
-                <li class="nav-item">
                     <a href="kategori_barang.php"
                        class="nav-link <?= $halaman == 'kategori_barang.php' ? 'active' : '' ?>">
                         <i class="nav-icon bi bi-tags"></i>
@@ -119,6 +111,15 @@ $isBarangKeluarActive = in_array($halaman, [
                 <?php } ?>
 
                 <li class="nav-header">AKUN</li>
+                <?php if ($isAdmin) { ?>
+                <li class="nav-item">
+                    <a href="verifikasi_akun.php"
+                       class="nav-link <?= $halaman == 'verifikasi_akun.php' ? 'active' : '' ?>">
+                        <i class="nav-icon bi bi-person-check"></i>
+                        <p>Verifikasi Akun</p>
+                    </a>
+                </li>
+                <?php } ?>
                 <li class="nav-item">
                     <a href="logout.php" class="nav-link">
                         <i class="nav-icon bi bi-box-arrow-right"></i>

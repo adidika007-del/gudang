@@ -586,7 +586,13 @@ body {
 }
 
 .inventory-metric-outgoing {
-    background: #f5f2e9;
+    background: rgba(220, 53, 69, 0.75);
+}
+
+.inventory-metric-outgoing .inventory-metric-label,
+.inventory-metric-outgoing .inventory-metric-value strong,
+.inventory-metric-outgoing .inventory-metric-value span {
+    color: #fff;
 }
 
 .inventory-metric-label {
@@ -621,7 +627,7 @@ body {
 }
 
 .inventory-metric-outgoing .inventory-metric-value strong {
-    color: #8a7242;
+    color: #fff;
 }
 
 .inventory-empty-state {
@@ -715,9 +721,14 @@ body {
 
     .marketing-table tbody td::before {
         color: #64748b;
-        content: attr(data-label);
+        content: attr(data-label) ':';
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
+    }
+
+    .marketing-answer::before,
+    .marketing-answer::after {
+        content: '"';
     }
 
     .marketing-table tbody td:last-child {
@@ -798,14 +809,20 @@ body {
     color: #c3d4c8;
 }
 
-.inventory-metric-stock,
-.inventory-metric-outgoing {
+.inventory-metric-stock {
     background: #222d26;
 }
 
-.inventory-metric-value strong,
-.inventory-metric-outgoing .inventory-metric-value strong {
+.inventory-metric-outgoing {
+    background: rgba(220, 53, 69, 0.75);
+}
+
+.inventory-metric-value strong {
     color: #9bd3aa;
+}
+
+.inventory-metric-outgoing .inventory-metric-value strong {
+    color: #fff;
 }
 
 .inventory-metric-value.is-empty strong {
@@ -957,7 +974,7 @@ body {
 }
 
 .inventory-metric-outgoing {
-    background: #f1f4ef;
+    background: rgba(220, 53, 69, 0.75);
 }
 
 .inventory-metric-value strong {
@@ -965,7 +982,12 @@ body {
 }
 
 .inventory-metric-outgoing .inventory-metric-value strong {
-    color: #637447;
+    color: #fff;
+}
+
+.inventory-metric-outgoing .inventory-metric-label,
+.inventory-metric-outgoing .inventory-metric-value span {
+    color: #fff !important;
 }
 
 .inventory-empty-state {

@@ -37,10 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
             otherCols.push(i);
         }
 
-        const dt = new window.DataTable(table, {
+        const options = {
             autoWidth: false,
             pageLength: 10,
             lengthMenu: [10, 25, 50, 100],
+            pagingType: 'simple_numbers',
             order: [[0, 'asc']],
             responsive: {
                 details: {
@@ -79,7 +80,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 search: 'Cari:',
                 zeroRecords: 'Data tidak ditemukan.'
             }
-        });
+        };
+
+        if (table.classList.contains('js-export-table')) {
+            options.layout = {
+                topStart: [
+                    'pageLength',
+                    {
+                        buttons: [
+                            {
+                                extend: 'excelHtml5',
+                                text: 'Ekspor Excel',
+                                title: 'Laporan Gudang',
+                                filename: 'laporan-gudang'
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                text: 'Ekspor PDF',
+                                title: 'Laporan Gudang',
+                                filename: 'laporan-gudang',
+                                orientation: 'landscape',
+                                pageSize: 'A4'
+                            }
+                        ]
+                    }
+                ],
+                topEnd: 'search',
+                bottomStart: 'info',
+                bottomEnd: 'paging'
+            };
+        }
+
+        const dt = new window.DataTable(table, options);
 
         const applyLeftAlign = () => {
             const wrapper = table.closest('.dt-container') || table;
